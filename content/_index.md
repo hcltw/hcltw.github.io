@@ -45,6 +45,10 @@ sections:
       experience_title: Experience
       talks_title: Invited Talks & Outreach
       talks:
+        - title: 'Hands-on Project: Learn Graphs by Building an LLM-Powered Wiki'
+          venue: Department of Artificial Intelligence, Chang Gung University
+          date: 2026-12-04
+          type: Workshop
         - title: 'Hands-on Project: Design Your Own AI Agent'
           venue: Department of Nursing, National Sun Yat-sen University
           date: 2026-11-01
