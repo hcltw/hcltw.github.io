@@ -13,7 +13,7 @@
   <div class="research-card-grid">
     {{ range sort $research_section.RegularPages "Params.weight" "asc" }}
       {{ $research := . }}
-      <a href="{{ .RelPermalink }}" class="research-card">
+      <a href="https://cgulami.github.io{{ .RelPermalink }}" class="research-card">
         {{ with .Params.image }}
           {{ with resources.Get . }}
             {{ $card_image := .Fill "960x540 webp q82" }}

@@ -35,7 +35,7 @@ sections:
       title: 'CGU LaMI Lab is Recruiting'
       subtitle: ''
       text: |-
-        CGU LaMI welcomes passionate and creative M.S. students who enjoy exchanging ideas and working through research questions together. Please see the [Lab page](/lab/) for our research directions and complete application details.
+        CGU LaMI welcomes passionate and creative M.S. students who enjoy exchanging ideas and working through research questions together. Please see the [Lab page](https://cgulami.github.io/#recruiting) for our research directions and complete application details.
     design:
       columns: '1'
       css_class: recruiting-students-section

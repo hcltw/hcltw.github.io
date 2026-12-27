@@ -1,44 +1,10 @@
-{{ define "main" }}
-<article class="research-detail">
-  <h1>{{ .Title }}</h1>
-
-  {{ with .Params.image }}
-    {{ with resources.Get . }}
-      {{ $detail_image := .Fill "1600x900 webp q85" }}
-      <img class="research-detail-image" src="{{ $detail_image.RelPermalink }}" alt="{{ $.Params.image_alt }}" width="{{ $detail_image.Width }}" height="{{ $detail_image.Height }}">
-    {{ end }}
-  {{ else }}
-    <div class="research-detail-video" aria-label="Video placeholder">
-      <span class="research-play-icon" aria-hidden="true">▶</span>
-      <span>Video coming soon</span>
-    </div>
-  {{ end }}
-
-  <div class="research-description">
-    {{ .Content }}
-  </div>
-
-  <section class="research-detail-section" aria-labelledby="research-keywords">
-    <h2 id="research-keywords">Keywords</h2>
-    <div class="research-keywords">
-      {{ range .Params.keywords }}<span>{{ . }}</span>{{ end }}
-    </div>
-  </section>
-
-  <section class="research-detail-section" aria-labelledby="selected-publications">
-    <h2 id="selected-publications">Selected Publications</h2>
-    <div class="research-reference-list">
-      {{ range $reference := .Params.references }}
-        {{ with site.GetPage $reference.page }}
-          <div class="research-reference">
-            {{ $external_url := .RelPermalink }}
-            {{ with .Params.doi }}{{ $external_url = printf "https://doi.org/%s" . }}{{ end }}
-            <a href="{{ $external_url }}" target="_blank" rel="noopener noreferrer">{{ .Title }}</a>
-            <span>{{ .Date.Format "2006" }} · {{ $reference.venue }}</span>
-          </div>
-        {{ end }}
-      {{ end }}
-    </div>
-  </section>
-</article>
-{{ end }}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CGU LaMI Lab</title>
+  <link rel="canonical" href="https://cgulami.github.io{{ .RelPermalink }}">
+  <meta http-equiv="refresh" content="0; url=https://cgulami.github.io{{ .RelPermalink }}">
+</head>
+<body><a href="https://cgulami.github.io{{ .RelPermalink }}">CGU LaMI Lab</a></body>
+</html>

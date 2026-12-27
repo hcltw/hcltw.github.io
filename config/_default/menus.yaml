@@ -11,7 +11,7 @@ main:
     url: publication/
     weight: 12
   - name: Lab
-    url: lab/
+    url: https://cgulami.github.io/
     weight: 40
   - name: Research
     url: research/
