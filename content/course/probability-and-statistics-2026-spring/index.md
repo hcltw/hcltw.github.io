@@ -6,13 +6,14 @@ type: docs
 weight: 20
 semesters:
   - Spring 2026
+  - Spring 2027
 tags:
   - Undergraduate
 ---
 
 ## Course Information
 
-- **Semester:** Spring 2026
+- **Offered:** Spring 2026 and Spring 2027
 - **Level:** Undergraduate
 - **Institution:** Chang Gung University
 

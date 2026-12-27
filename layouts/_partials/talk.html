@@ -1,0 +1,5 @@
+<article data-kind="{{ .type }}">
+  <time datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "Jan 2006" .date }} · {{ .type }}</time>
+  <h3>{{ .title }}</h3>
+  <p>{{ .venue }}</p>
+</article>

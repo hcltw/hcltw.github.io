@@ -29,8 +29,25 @@
     <article><time>{{ time.Format "Jan 2006" .date_start }} – {{ with .date_end }}{{ time.Format "Jan 2006" . }}{{ else }}Present{{ end }}</time><h3>{{ .position }}</h3><p>{{ .company_name }}</p></article>
   {{ end }}</section>
   <section><h2>Invited Talks &amp; Outreach</h2>
-    <div class="filters" aria-label="Filter talks">{{ range slice "All" "Workshop" "Seminar" "Outreach" }}<button aria-pressed="{{ eq . "All" }}" type="button">{{ . }}</button>{{ end }}</div>
-    {{ range .Params.talks }}<article data-kind="{{ .type }}"><time>{{ time.Format "Jan 2006" .date }} · {{ .type }}</time><h3>{{ .title }}</h3><p>{{ .venue }}</p></article>{{ end }}
+    {{ $talks := sort .Params.talks "date" "desc" }}
+    {{ range first 5 $talks }}{{ partial "talk.html" . }}{{ end }}
+    {{ if gt (len $talks) 5 }}
+      <button class="course-feedback-button" type="button" aria-haspopup="dialog" aria-controls="all-talks">View all talks</button>
+      <dialog class="course-feedback-dialog" id="all-talks" aria-labelledby="talks-title">
+        <div class="course-feedback-dialog-card">
+          <div class="course-feedback-dialog-header">
+            <h3 id="talks-title">All Invited Talks &amp; Outreach</h3>
+            <form method="dialog"><button class="course-feedback-close" aria-label="Close all talks">×</button></form>
+          </div>
+          <div class="filters" role="group" aria-label="Filter talks">
+            {{ range slice "All" "Workshop" "Seminar" "Outreach" }}
+              <button aria-pressed="{{ eq . "All" }}" type="button">{{ . }}</button>
+            {{ end }}
+          </div>
+          {{ range $talks }}{{ partial "talk.html" . }}{{ end }}
+        </div>
+      </dialog>
+    {{ end }}
   </section>
 </div>
 <script>
@@ -40,9 +57,19 @@ new ResizeObserver(([entry]) => {
   bio.style.setProperty("--name-width", entry.contentRect.width + "px")
 }).observe(nameHeading)
 
-document.querySelectorAll('.filters button').forEach(button => button.onclick = () => {
-  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b===button))
-  document.querySelectorAll('[data-kind]').forEach(t => t.hidden = button.textContent!=='All' && t.dataset.kind!==button.textContent)
-})
+const talks = document.getElementById('all-talks')
+if (talks) {
+  document.querySelector('[aria-controls="all-talks"]').onclick = () => talks.showModal()
+  talks.onclick = event => {
+    if (event.target === talks) talks.close()
+  }
+  const filters = talks.querySelectorAll('.filters button')
+  filters.forEach(button => button.onclick = () => {
+    filters.forEach(b => b.setAttribute('aria-pressed', b === button))
+    talks.querySelectorAll('[data-kind]').forEach(t => {
+      t.hidden = button.textContent !== 'All' && t.dataset.kind !== button.textContent
+    })
+  })
+}
 </script>
 {{ end }}

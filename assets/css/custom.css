@@ -64,17 +64,26 @@ small,time,.updated,.eyebrow{color:var(--color-secondary);font-size:.94rem}
 .topic{padding:.32rem 0}
 .topic::before{content:"";display:inline-block;width:.42rem;height:.42rem;margin:0 .8rem .18rem 0;border-radius:50%;background:var(--stamp)}
 time{display:block;margin-bottom:.25rem;color:var(--stamp)}
+#all-talks{max-width:48rem}
+#all-talks .course-feedback-dialog-card{background:var(--color-bg) url(/paper.svg);color:var(--color-primary)}
 .filters{gap:.5rem;margin-bottom:1.5rem}
 .filters :is(button,a){border:1px solid var(--color-border);background:none;padding:.28rem .75rem;border-radius:2rem;font-size:.91rem;color:inherit;cursor:pointer;text-decoration:none}
 .filters :is([aria-pressed=true],:hover){background:var(--color-accent);color:var(--color-bg)}
 .overview,.prose,.paper{max-width:49rem}
 .overview{margin-bottom:2.75rem}
-.themes a,.lesson{display:block;text-decoration:none}
+.themes a{display:block;text-decoration:none}
 .themes img{width:100%;height:auto;border-radius:.32rem}
-.themes h2,.lesson h2{margin:1rem 0 .45rem;font-size:1.48rem}
+.themes h2{margin:1rem 0 .45rem;font-size:1.48rem}
 .themes small{display:block;margin-top:.8rem;font-size:.88rem}
-.lesson,.publications article{border-top:1px solid var(--color-border);padding-block:1.7rem}
-.lesson h2{margin-top:.4rem}
+.publications article{border-top:1px solid var(--color-border);padding-block:1.7rem}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.lesson{display:flex;flex-direction:column;gap:.85rem;padding:clamp(1.25rem,3vw,2rem);background:#ffffff9c;border:1px solid var(--color-border);border-radius:.65rem;box-shadow:0 3px 9px #26373209;color:var(--color-primary);text-decoration:none}
+.lesson:is(:hover,:focus-visible){border-color:var(--color-accent);box-shadow:0 4px 14px #26373214}
+.lesson small{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center}
+.lesson small span{background:#e4ece7;color:var(--color-accent);padding:.12rem .65rem;border-radius:.3rem;font-weight:600}
+.lesson h2{margin:0;font-size:1.5rem}
+.lesson p{color:var(--color-secondary);font-size:1.05rem}
+.course-more{margin-top:auto;padding-top:.45rem;color:var(--color-accent);font-weight:600;font-size:1rem}
 .publications{margin-top:3rem}
 .publications article{position:relative;padding-left:2.6rem}
 .number{position:absolute;left:0;color:var(--stamp);font-variant-numeric:tabular-nums}
@@ -105,6 +114,7 @@ time{display:block;margin-bottom:.25rem;color:var(--stamp)}
  .portrait{width:min(70%,16rem);grid-column:1;grid-row:2;margin-top:2.2rem}
  .bio{grid-row:3}
  .ridge{grid-column:1;grid-row:4;width:70%;margin:1.8rem auto 0}
+ .course-grid{grid-template-columns:1fr}
  .columns,.themes{grid-template-columns:1fr;gap:2.25rem}
  .recruit{padding:1.3rem;margin:2rem 0}
  .publications article{padding-left:0}

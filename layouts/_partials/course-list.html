@@ -1,5 +1,11 @@
 <h1>Teaching</h1>
-{{ range (site.GetPage "/course").RegularPages.ByWeight }}
-<a class="lesson" href="{{ .RelPermalink }}"><small>{{ index .Params.tags 0 }} · {{ delimit .Params.semesters " / " }}</small>
-<h2>{{ .Title }} →</h2><p>{{ .Params.summary }}</p></a>
-{{ end }}
+<div class="course-grid">
+  {{ range (site.GetPage "/course").RegularPages.ByWeight }}
+    <a class="lesson" href="{{ .RelPermalink }}">
+      <small><span>{{ index .Params.tags 0 }}</span> {{ delimit .Params.semesters " / " }}</small>
+      <h2>{{ .Title }}</h2>
+      {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+      <span class="course-more">See more <span aria-hidden="true">→</span></span>
+    </a>
+  {{ end }}
+</div>
