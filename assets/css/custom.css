@@ -30,14 +30,14 @@ body{background-image:url(/paper.svg);font-size:clamp(1.0625rem,1rem + .16vw,1.1
 .site-main{--wrapper-width:65rem;padding-block:3rem 5rem}
 h1{font-size:clamp(2.55rem,5vw,3.7rem);line-height:1.16;letter-spacing:-.045em;margin-block-end:2rem}
 h2{font-size:clamp(1.48rem,2.6vw,1.9rem);letter-spacing:-.03em;line-height:1.28;margin-bottom:1rem}
-h3{font-size:1.16rem;letter-spacing:-.015em;line-height:1.5}
+h3,.topic{font-family:var(--font-heading);font-size:1.16rem;line-height:1.5}
 small,time,.updated,.eyebrow{color:var(--color-secondary);font-size:.94rem}
 .eyebrow{color:var(--stamp);letter-spacing:.14em;text-transform:uppercase;font-size:.83rem;font-weight:650}
 .intro-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);column-gap:6%;align-items:start}
 .identity{container-type:inline-size}
 .identity h1{width:max-content;margin:.65rem 0 1rem;font-size:min(9.8cqi,3.7rem);white-space:nowrap}
 .identity h1 span{font-weight:600;letter-spacing:0}
-:is(h1,h2,h3,.site-title){letter-spacing:-.022em;font-weight:var(--heading-weight)}
+:is(h1,h2,h3,.site-title,.topic){letter-spacing:-.022em;font-weight:var(--heading-weight)}
 .profiles{gap:1rem}
 .profiles a{color:#416864;transform:rotate(-7deg)}
 .profiles a:nth-child(2){color:#9d503c;transform:rotate(6deg)}
