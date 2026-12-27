@@ -1,6 +1,5 @@
 main:
   - {name: Home, pageRef: /, weight: 10}
-  - {name: Research, pageRef: /research, weight: 20}
   - {name: Publications, pageRef: /publication, weight: 30}
   - {name: Teaching, pageRef: /teaching, weight: 40}
   - {name: Coffee, pageRef: /coffee, weight: 50}

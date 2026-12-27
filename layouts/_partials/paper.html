@@ -1,11 +1,27 @@
-{{ if .detail }}<h1>{{ .page.Title }}</h1>{{ else }}<h3><a href="{{ with .page.Params.doi }}https://doi.org/{{ . }}{{ else }}{{ .page.RelPermalink }}{{ end }}">{{ .page.Title }}</a></h3>{{ end }}
 {{ with .page }}
+  {{ $doi := "" }}
+  {{ with .Params.doi }}{{ $doi = printf "https://doi.org/%s" . }}{{ end }}
+  {{ $cite := "" }}
+  {{ with .Resources.GetMatch "*.bib" }}{{ $cite = .RelPermalink }}{{ end }}
+  {{ $pdf := .Params.url_pdf | default "" }}
+  {{ $arxiv := "" }}
+  {{ $source := $doi | default .RelPermalink }}
+  {{ range .Params.links }}
+    {{ if eq .name "PDF" }}{{ $pdf = .url }}
+    {{ else if eq .name "arXiv" }}{{ $arxiv = .url }}
+    {{ else if eq .name "URL" }}{{ $source = .url }}{{ end }}
+  {{ end }}
+  {{ if $.detail }}<h1>{{ .Title }}</h1>{{ else }}<h3><a href="{{ $source }}">{{ .Title }}</a></h3>{{ end }}
 <p>{{ range $i,$name := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $name "Hsu-Chao Lai" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
 <p>{{ .Params.publication | markdownify }} · {{ .Date.Year }}</p>
-<div class="profiles">
-  {{ with .Params.doi }}<a href="https://doi.org/{{ . }}">DOI ↗</a>{{ end }}
-  {{ with .Resources.GetMatch "*.bib" }}<a href="{{ .RelPermalink }}" download>Cite ↓</a>{{ end }}
-  {{ with .Params.url_pdf }}<a href="{{ . }}">PDF ↗</a>{{ end }}
-  {{ range .Params.links }}<a href="{{ .url }}">{{ .name }} ↗</a>{{ end }}
-</div>
+  <div class="paper-links">
+    {{ $urls := dict "DOI" $doi "Cite" $cite "PDF" $pdf "arXiv" $arxiv }}
+    {{ range $label := slice "DOI" "Cite" "PDF" "arXiv" }}
+      {{ with index $urls $label }}
+        <a href="{{ . }}"{{ if eq $label "Cite" }} download{{ end }}>{{ $label }}</a>
+      {{ else }}
+        <span aria-disabled="true">{{ $label }}</span>
+      {{ end }}
+    {{ end }}
+  </div>
 {{ end }}

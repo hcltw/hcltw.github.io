@@ -4,9 +4,16 @@
 <section class="intro-grid">
   <div class="identity">
     <div class="eyebrow">{{ $a.role }}</div>
-    <h1>Hsu-Chao Lai <span lang="zh-Hant">賴旭昭</span></h1>
+    <h1>Hsu-Chao Lai · <span lang="zh-Hant">賴旭昭</span></h1>
     {{ range $a.organizations }}<a class="affiliation" href="{{ .url }}">{{ .name }}</a>{{ end }}
-    <div class="profiles">{{ range $i,$profile := $a.profiles }}<a href="{{ .url }}">{{ index (slice "Email" "Google Scholar" "ORCID") $i }} ↗</a>{{ end }}</div>
+    <div class="profiles">
+      {{ range $i, $profile := $a.profiles }}
+        {{ $label := index (slice "Email" "Google Scholar" "ORCID") $i }}
+        <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}">
+          {{ partial "stamp.html" $i }}
+        </a>
+      {{ end }}
+    </div>
   </div>
   <figure class="portrait">
     {{ with $author.Resources.GetMatch "avatar*" }}<img src="{{ .RelPermalink }}" alt="Hsu-Chao Lai" width="576" height="576">{{ end }}
@@ -16,7 +23,7 @@
 </section>
 <aside class="recruit"><h2>CGU LaMI Lab is Recruiting</h2>{{ .Params.recruiting | markdownify }}</aside>
 <div class="columns">
-  <section><h2>Interests</h2>{{ range $a.interests }}<p class="topic">{{ . }}</p>{{ end }}</section>
+  <section><h2 id="research-interests">Research Interests</h2>{{ range $a.interests }}<p class="topic">{{ . }}</p>{{ end }}</section>
   <section><h2>Education</h2>{{ range $a.education }}<article><h3>{{ .area }}</h3><p>{{ .institution }}</p></article>{{ end }}</section>
   <section><h2>Experience</h2>{{ range $a.work }}
     <article><time>{{ time.Format "Jan 2006" .date_start }} – {{ with .date_end }}{{ time.Format "Jan 2006" . }}{{ else }}Present{{ end }}</time><h3>{{ .position }}</h3><p>{{ .company_name }}</p></article>
@@ -27,6 +34,12 @@
   </section>
 </div>
 <script>
+const nameHeading = document.querySelector(".identity h1")
+const bio = document.querySelector(".bio")
+new ResizeObserver(([entry]) => {
+  bio.style.setProperty("--name-width", entry.contentRect.width + "px")
+}).observe(nameHeading)
+
 document.querySelectorAll('.filters button').forEach(button => button.onclick = () => {
   document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b===button))
   document.querySelectorAll('[data-kind]').forEach(t => t.hidden = button.textContent!=='All' && t.dataset.kind!==button.textContent)

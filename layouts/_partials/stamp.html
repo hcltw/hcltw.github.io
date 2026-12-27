@@ -1,0 +1,12 @@
+<svg aria-hidden="true" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.6">
+  <circle cx="30" cy="30" r="28"/>
+  <circle cx="30" cy="30" r="25" stroke-dasharray="2 1.2" stroke-width="1"/>
+  {{ if eq . 0 }}
+    <rect x="16" y="17" width="28" height="20" rx="2"/><path d="M16 18L30 29 44 18M16 37L26 26M44 37L34 26"/>
+  {{ else if eq . 1 }}
+    <path d="M12 23L30 14 48 23 30 32Z M20 27V34Q30 40 40 34V27M46 24V35"/>
+  {{ else }}
+    <text x="30" y="35" fill="currentColor" stroke="none" text-anchor="middle" font-size="22" font-weight="600">iD</text>
+  {{ end }}
+  <text text-anchor="middle" x="30" y="46" font-size="7.5" font-weight="700" letter-spacing=".55" stroke="none" fill="currentColor">{{ index (slice "EMAIL" "SCHOLAR" "ORCID") . }}</text>
+</svg>
