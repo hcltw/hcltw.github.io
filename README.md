@@ -2,7 +2,7 @@
 
 Academic website built with [Fieldnotes](https://github.com/maxfettinger/fieldnotes) (Minimal preset, Pencil scheme). Use Hugo Extended 0.160.0 and Go 1.24. No Node build is needed.
 
-Run `hugo server` for development or `hugo --minify` for a production build. Hugo downloads the pinned theme from go.mod on first use. GitHub Pages deployment is defined in .github/workflows/deploy.yml.
+Run `hugo server` for development or `hugo --minify` for a production build. The pinned Fieldnotes module is bundled in _vendor for offline builds. When updating it, run `hugo mod vendor` and retain its MIT license. GitHub Pages deployment is defined in .github/workflows/deploy.yml.
 
 - Profile, interests and work history live in content/authors/admin. Talks and recruitment copy live in content/_index.md.
 - Research summaries link to LaMI. The old topic URLs and /lab/ redirect to the lab site.

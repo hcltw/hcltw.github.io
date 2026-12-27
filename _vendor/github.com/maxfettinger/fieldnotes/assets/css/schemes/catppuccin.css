@@ -1,0 +1,24 @@
+/* Catppuccin: Catppuccin Latte and Mocha. Light, and dark under data-theme="dark" (fieldnotes/style.html sets data-scheme). */
+:root[data-scheme="catppuccin"] {
+    --color-bg: #eff1f5;
+    --color-surface: #e6e9ef;
+    --color-text: #4c4f69;
+    --color-primary: #6527c9;
+    --color-secondary: #5c5f77;
+    --color-tertiary: #ccd0da;
+    --color-accent: #c11c3d;
+    --color-border: #ccd0da;
+    --pattern-color: #7287fd;
+}
+
+:root[data-scheme="catppuccin"][data-theme="dark"] {
+    --color-bg: #1e1e2e;
+    --color-surface: #181825;
+    --color-text: #cdd6f4;
+    --color-primary: #cba6f7;
+    --color-secondary: #a6adc8;
+    --color-tertiary: #313244;
+    --color-accent: #f5c2e7;
+    --color-border: #45475a;
+    --pattern-color: #89b4fa;
+}

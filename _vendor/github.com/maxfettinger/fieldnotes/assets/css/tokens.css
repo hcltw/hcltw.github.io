@@ -1,0 +1,54 @@
+/*
+ * Tokens: the sizes the CSS is built from, the same in light and dark mode. Colours and whatever else
+ * changes with the mode are in theme.css; a value only one component needs stays in that component.
+ * The fonts are set from the site's params (head/style.html); the values here are the fallbacks.
+ *
+ * Type and space grow with the window, the Utopia way (https://utopia.fyi): from 17px text at a 360px wide
+ * window to 20px at 1600px, type steps 1.2 apart; space steps are multiples of the text size. The pairs
+ * (--space-s-m …) grow from the first size to the second, for gutters and the gaps between sections. The text column
+ * and the wide parts (header, photos, map) grow on large windows too, so they aren't mostly empty margin.
+ * Computed, not picked: to change the scale, recompute all values with the same formula.
+ */
+:root {
+    /* Type scale */
+    --step--2: clamp(0.7378rem, 0.7rem + 0.168vw, 0.8681rem);       /* 11.8 → 13.9px: footer */
+    --step--1: clamp(0.8854rem, 0.8401rem + 0.2016vw, 1.0417rem);   /* 14.2 → 16.7px: dates, summaries */
+    --step-0: clamp(1.0625rem, 1.0081rem + 0.2419vw, 1.25rem);      /* 17 → 20px: text */
+    --step-1: clamp(1.275rem, 1.2097rem + 0.2903vw, 1.5rem);        /* 20.4 → 24px */
+    --step-2: clamp(1.53rem, 1.4516rem + 0.3484vw, 1.8rem);         /* 24.5 → 28.8px: card titles, site name */
+    --step-3: clamp(1.836rem, 1.7419rem + 0.4181vw, 2.16rem);       /* 29.4 → 34.6px: headings in posts */
+    --step-4: clamp(2.2032rem, 2.0903rem + 0.5017vw, 2.592rem);     /* 35.3 → 41.5px: page titles */
+
+    /* Space scale */
+    --space-3xs: clamp(0.2656rem, 0.252rem + 0.0605vw, 0.3125rem);   /* 4.2 → 5px */
+    --space-2xs: clamp(0.5312rem, 0.504rem + 0.121vw, 0.625rem);     /* 8.5 → 10px */
+    --space-xs: clamp(0.7969rem, 0.756rem + 0.1815vw, 0.9375rem);    /* 12.8 → 15px */
+    --space-s: clamp(1.0625rem, 1.0081rem + 0.2419vw, 1.25rem);      /* 17 → 20px */
+    --space-m: clamp(1.5938rem, 1.5121rem + 0.3629vw, 1.875rem);     /* 25.5 → 30px */
+    --space-l: clamp(2.125rem, 2.0161rem + 0.4839vw, 2.5rem);        /* 34 → 40px */
+    --space-xl: clamp(3.1875rem, 3.0242rem + 0.7258vw, 3.75rem);     /* 51 → 60px */
+    --space-s-m: clamp(1.0625rem, 0.8266rem + 1.0484vw, 1.875rem);   /* 17 → 30px */
+    --space-m-l: clamp(1.5938rem, 1.3306rem + 1.1694vw, 2.5rem);     /* 25.5 → 40px */
+    --space-l-xl: clamp(2.125rem, 1.6532rem + 2.0968vw, 3.75rem);    /* 34 → 60px */
+
+    /* Widths */
+    --width-content: clamp(45rem, 19.1667rem + 33.3333vw, 52.5rem);  /* 720 → 840px from a 1240 to a 1600px window:
+                                        the column of text, about 80 characters a line as the text grows with it */
+    --width-wide: clamp(64rem, 36.4444rem + 35.5556vw, 72rem);  /* 1024 → 1152px: the header, photos, the map (.breakout) */
+    --gutter: var(--space-s-m);      /* between the window's edge and the content */
+
+    /* Fonts: params.fonts sets --font-body, --font-heading and --font-mono (head/style.html) */
+    --font-body: "PT Serif", Georgia, serif;
+    --font-heading: var(--font-body);
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --leading: 1.6;                  /* text */
+    --leading-tight: 1.2;            /* headings */
+
+    /* Corners */
+    --radius-s: 0.2rem;              /* inline code */
+    --radius-m: 0.5rem;              /* code blocks, cards, the trip map */
+
+    /* A white icon over a photo or video: the shadow that keeps it readable on bright and dark pictures alike
+       (icon-button.css, the videos' play mark in gallery.css) */
+    --icon-shadow: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7));
+}

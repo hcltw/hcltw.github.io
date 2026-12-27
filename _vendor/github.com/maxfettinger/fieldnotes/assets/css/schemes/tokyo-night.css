@@ -1,0 +1,24 @@
+/* Tokyo Night: Tokyo Night Light and Night. Light, and dark under data-theme="dark" (fieldnotes/style.html sets data-scheme). */
+:root[data-scheme="tokyo-night"] {
+    --color-bg: #e1e2e7;
+    --color-surface: #e9e9ed;
+    --color-text: #343b58;
+    --color-primary: #24509a;
+    --color-secondary: #4f5a8c;
+    --color-tertiary: #c4c8da;
+    --color-accent: #7633d6;
+    --color-border: #c4c8da;
+    --pattern-color: #6172b0;
+}
+
+:root[data-scheme="tokyo-night"][data-theme="dark"] {
+    --color-bg: #1a1b26;
+    --color-surface: #1f2335;
+    --color-text: #c0caf5;
+    --color-primary: #7aa2f7;
+    --color-secondary: #9aa5ce;
+    --color-tertiary: #292e42;
+    --color-accent: #bb9af7;
+    --color-border: #3b4261;
+    --pattern-color: #565f89;
+}

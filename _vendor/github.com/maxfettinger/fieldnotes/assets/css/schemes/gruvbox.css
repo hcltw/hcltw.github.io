@@ -1,0 +1,24 @@
+/* Gruvbox: Gruvbox light and dark. Light, and dark under data-theme="dark" (fieldnotes/style.html sets data-scheme). */
+:root[data-scheme="gruvbox"] {
+    --color-bg: #fbf1c7;
+    --color-surface: #f9f5d7;
+    --color-text: #3c3836;
+    --color-primary: #076678;
+    --color-secondary: #665c54;
+    --color-tertiary: #ebdbb2;
+    --color-accent: #af3a03;
+    --color-border: #ebdbb2;
+    --pattern-color: #b57614;
+}
+
+:root[data-scheme="gruvbox"][data-theme="dark"] {
+    --color-bg: #282828;
+    --color-surface: #32302f;
+    --color-text: #ebdbb2;
+    --color-primary: #83a598;
+    --color-secondary: #bdae93;
+    --color-tertiary: #32302f;
+    --color-accent: #fe8019;
+    --color-border: #504945;
+    --pattern-color: #928374;
+}
