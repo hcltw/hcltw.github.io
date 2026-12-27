@@ -3,7 +3,7 @@ title: Courses
 cms_exclude: true
 
 cascade:
-  - _target:
+  - target:
       kind: page
     params:
       show_breadcrumb: false

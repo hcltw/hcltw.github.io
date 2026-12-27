@@ -1,0 +1,2 @@
+{{ define "main" }}<a class="back" href="/publication/">← Publications</a>
+<article class="paper">{{ partial "paper.html" (dict "page" . "detail" true) }}{{ .Content }}</article>{{ end }}

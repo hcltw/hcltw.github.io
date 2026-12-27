@@ -1,5 +1,5 @@
 {{ $key := .Get 0 }}
-{{ $feedback := index site.Data.course_feedback $key }}
+{{ $feedback := index hugo.Data.course_feedback $key }}
 {{ if not $feedback }}
   {{ errorf "Course feedback data not found: %s" $key }}
 {{ end }}

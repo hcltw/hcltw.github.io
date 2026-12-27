@@ -1,21 +1,8 @@
-# Navigation Links
-#   To link a homepage widget, specify the URL as a hash `#` followed by the filename of the
-  #     desired widget in your `content/home/` folder.
-  #   The weight parameter defines the order that the links will appear in.
-
 main:
-  - name: Bio
-    url: /
-    weight: 10
-  - name: Publications
-    url: publication/
-    weight: 12
-  - name: Lab
-    url: https://cgulami.github.io/
-    weight: 40
-  - name: Research
-    url: research/
-    weight: 11
-  - name: Teaching
-    url: teaching/
-    weight: 30
+  - {name: Home, pageRef: /, weight: 10}
+  - {name: Research, pageRef: /research, weight: 20}
+  - {name: Publications, pageRef: /publication, weight: 30}
+  - {name: Teaching, pageRef: /teaching, weight: 40}
+  - {name: Coffee, pageRef: /coffee, weight: 50}
+  - {name: Postcards, pageRef: /postcards, weight: 60}
+  - {name: LaMI, url: 'https://cgulami.github.io/', weight: 70}

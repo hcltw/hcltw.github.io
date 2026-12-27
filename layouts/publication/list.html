@@ -1,62 +1,14 @@
 {{ define "main" }}
-
-<div class="max-w-prose mx-auto flex justify-center">
-  <article class="prose prose-slate lg:prose-xl dark:prose-invert">
-    <h1 class="lg:text-6xl">{{ .Title }}</h1>
-    {{ with .Params.last_updated }}
-      <p class="publication-last-updated">Last updated: {{ . }}</p>
-    {{ end }}
-    {{ .Content }}
-  </article>
-</div>
-
-{{ $view := .Params.view | default "citation" }}
-{{ $block := . }}
-{{ $preprints := where .Pages "Params.publication_types" "intersect" (slice "preprint") }}
-{{ $journals := where .Pages "Params.publication_types" "intersect" (slice "article-journal") }}
-{{ $conferences := where .Pages "Params.publication_types" "intersect" (slice "paper-conference") }}
-{{ $number := newScratch }}
-{{ $number.Set "value" (add (len $journals) (len $conferences)) }}
-
-<div class="publication-sections">
-  {{ if $preprints }}
-    <section class="publication-section" aria-labelledby="preprints">
-      <h2 id="preprints">Preprints</h2>
-      <ul class="publication-preprint-list">
-        {{ range $index, $item := $preprints.ByDate.Reverse }}
-          <li>
-            {{ partial "functions/render_view" (dict "page" $block "item" . "view" $view "index" $index) }}
-          </li>
-        {{ end }}
-      </ul>
-    </section>
-  {{ end }}
-
-  <section class="publication-section" aria-labelledby="journal-articles">
-    <h2 id="journal-articles">Journal Articles</h2>
-    <div class="publication-list">
-      {{ range $index, $item := $journals.ByDate.Reverse }}
-        <div class="publication-numbered-item">
-          <span class="publication-number" aria-label="Publication number {{ $number.Get "value" }}">{{ $number.Get "value" }}.</span>
-          {{ partial "functions/render_view" (dict "page" $block "item" . "view" $view "index" $index) }}
-        </div>
-        {{ $number.Add "value" -1 }}
-      {{ end }}
-    </div>
-  </section>
-
-  <section class="publication-section" aria-labelledby="conference-papers">
-    <h2 id="conference-papers">Conference Papers</h2>
-    <div class="publication-list">
-      {{ range $index, $item := $conferences.ByDate.Reverse }}
-        <div class="publication-numbered-item">
-          <span class="publication-number" aria-label="Publication number {{ $number.Get "value" }}">{{ $number.Get "value" }}.</span>
-          {{ partial "functions/render_view" (dict "page" $block "item" . "view" $view "index" $index) }}
-        </div>
-        {{ $number.Add "value" -1 }}
-      {{ end }}
-    </div>
-  </section>
-</div>
-
+<h1>{{ .Title }}</h1>
+<p class="updated">Last updated {{ .Params.last_updated }}</p>
+<nav class="filters">{{ range slice "Preprints" "Journal Articles" "Conference Papers" }}<a href="#{{ . | urlize }}">{{ . }}</a>{{ end }}</nav>
+{{ $number := len (where .RegularPages "Params.publication_types" "intersect" (slice "article-journal" "paper-conference")) }}
+{{ range $i,$kind := slice "preprint" "article-journal" "paper-conference" }}
+  {{ $heading := index (slice "Preprints" "Journal Articles" "Conference Papers") $i }}
+  <section class="publications"><h2 id="{{ $heading | urlize }}">{{ $heading }}</h2>
+  {{ range (where $.RegularPages "Params.publication_types" "intersect" (slice $kind)).ByDate.Reverse }}
+    <article>{{ if $i }}<span class="number">{{ $number }}.</span>{{ $number = sub $number 1 }}{{ end }}
+    {{ partial "paper.html" (dict "page" . "detail" false) }}</article>
+  {{ end }}</section>
+{{ end }}
 {{ end }}

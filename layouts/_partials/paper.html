@@ -1,0 +1,11 @@
+{{ if .detail }}<h1>{{ .page.Title }}</h1>{{ else }}<h3><a href="{{ with .page.Params.doi }}https://doi.org/{{ . }}{{ else }}{{ .page.RelPermalink }}{{ end }}">{{ .page.Title }}</a></h3>{{ end }}
+{{ with .page }}
+<p>{{ range $i,$name := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $name "Hsu-Chao Lai" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
+<p>{{ .Params.publication | markdownify }} · {{ .Date.Year }}</p>
+<div class="profiles">
+  {{ with .Params.doi }}<a href="https://doi.org/{{ . }}">DOI ↗</a>{{ end }}
+  {{ with .Resources.GetMatch "*.bib" }}<a href="{{ .RelPermalink }}" download>Cite ↓</a>{{ end }}
+  {{ with .Params.url_pdf }}<a href="{{ . }}">PDF ↗</a>{{ end }}
+  {{ range .Params.links }}<a href="{{ .url }}">{{ .name }} ↗</a>{{ end }}
+</div>
+{{ end }}

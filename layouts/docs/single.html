@@ -1,0 +1,19 @@
+{{ define "main" }}
+<a class="back" href="/teaching/">← Teaching</a>
+<h1>{{ .Title }}</h1>
+<div class="course-layout">
+  <aside>
+    <details open>
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    <nav aria-label="Other courses">
+      <strong>Other courses</strong>
+      {{ range (site.GetPage "/course").RegularPages.ByWeight }}
+        {{ if ne .RelPermalink $.RelPermalink }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      {{ end }}
+    </nav>
+  </aside>
+  <div class="prose">{{ .Content }}</div>
+</div>
+{{ end }}

@@ -1,0 +1,5 @@
+<h1>Teaching</h1>
+{{ range (site.GetPage "/course").RegularPages.ByWeight }}
+<a class="lesson" href="{{ .RelPermalink }}"><small>{{ index .Params.tags 0 }} · {{ delimit .Params.semesters " / " }}</small>
+<h2>{{ .Title }} →</h2><p>{{ .Params.summary }}</p></a>
+{{ end }}

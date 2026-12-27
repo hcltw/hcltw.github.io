@@ -1,4 +1,2 @@
-github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify v1.1.2 h1:rgavbaIjA9ki73sJ9OkE/yIdUYF2AJALs6NzCg6kC60=
-github.com/HugoBlox/hugo-blox-builder/modules/blox-plugin-netlify v1.1.2/go.mod h1:C7jfxMLv1bEUqbM9XDSmEpfOpS8w06OgqNDEcbuRgL4=
-github.com/HugoBlox/hugo-blox-builder/modules/blox-tailwind v0.5.2 h1:vqXNdxb+5LxRupFjgfJgjsW7SvV0ui6PZwreQuE/jOM=
-github.com/HugoBlox/hugo-blox-builder/modules/blox-tailwind v0.5.2/go.mod h1:iiKLoehg9IqQd0R4jUfhl+wvJCiXPNgV88A/V8iKSLY=
+github.com/maxfettinger/fieldnotes v1.1.4-0.20261203231441-bb282a5d62ba h1:NcryVFnDnOwerR/vYa4+K0A7g2/o8AVQVr4lNP0tsqM=
+github.com/maxfettinger/fieldnotes v1.1.4-0.20261203231441-bb282a5d62ba/go.mod h1:ZLtr3ky6WkS51AuL3/JNHwEOmkTibhu/D2h+/UFFek4=

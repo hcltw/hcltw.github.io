@@ -1,0 +1,9 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1><div class="overview">{{ .Content }}</div>
+<div class="themes">{{ range .RegularPages.ByWeight }}
+<a href="https://cgulami.github.io{{ .RelPermalink }}">
+{{ $alt := .Params.image_alt }}{{ with resources.Get .Params.image }}{{ $pic := .Fill "960x540 webp q85" }}<img loading="lazy" width="960" height="540" src="{{ $pic.RelPermalink }}" alt="{{ $alt }}">{{ end }}
+<h2>{{ .Title }} ↗</h2><p>{{ .Params.summary }}</p>
+<small>{{ delimit .Params.keywords " · " }}</small></a>
+{{ end }}</div>
+{{ end }}

@@ -1,24 +1,12 @@
-# Hsu-Chao Lai — Academic Website
+# Hsu-Chao Lai
 
-Source for [hcltw.github.io](https://hcltw.github.io/), built with Hugo and the Hugo Blox Academic CV theme.
+Academic website built with [Fieldnotes](https://github.com/maxfettinger/fieldnotes) (Minimal preset, Pencil scheme). Use Hugo Extended 0.160.0 and Go 1.24. No Node build is needed.
 
-## Local development
+Run `hugo server` for development or `hugo --minify` for a production build. Hugo downloads the pinned theme from go.mod on first use. GitHub Pages deployment is defined in .github/workflows/deploy.yml.
 
-Requirements: Hugo Extended 0.148.2, Node.js 20, and pnpm.
-
-```bash
-pnpm install
-pnpm dev
-```
-
-Create a production build with:
-
-```bash
-pnpm build
-```
-
-The site is deployed to GitHub Pages by `.github/workflows/deploy.yml`.
-
-## License
-
-The original Hugo Blox template code remains subject to the MIT license in [LICENSE.md](LICENSE.md).
+- Profile, interests and work history live in content/authors/admin. Talks and recruitment copy live in content/_index.md.
+- Research summaries link to LaMI. The old topic URLs and /lab/ redirect to the lab site.
+- Keep individual papers and optional cite.bib files in content/publication. Courses use content/course with data/course_feedback.
+- Coffee and Postcards use the reserved layout until their content is ready.
+- Custom styles live in assets/css. The locally hosted Latin fonts include their OFL licenses in static/fonts.
+- Retained code from the Hugo Blox starter is covered by LICENSE.md.
