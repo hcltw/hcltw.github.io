@@ -1,1 +1,18 @@
-<div class="wrapper site-footer-inner"><p>© {{ now.Year }} Hsu-Chao Lai · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p><a href="#main">Back to top ↑</a></div>
+<div class="wrapper site-footer-inner"><p>© {{ now.Year }} Hsu-Chao Lai · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a></p></div>
+<a class="top-stamp" href="#top" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor">
+    <circle cx="32" cy="32" r="28.5" stroke-width="1.5"/>
+    <circle cx="32" cy="32" r="25.5" stroke-dasharray="2 1.3"/>
+    <path d="M32 33V15m-8 8 8-8 8 8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="32.5" y="48" text-anchor="middle" stroke="none" fill="currentColor">TOP</text>
+  </svg>
+</a>
+<script>
+{
+  const stamp = document.querySelector('.top-stamp')
+  const header = document.querySelector('.site-header')
+  new IntersectionObserver(([entry]) => {
+    stamp.hidden = entry.isIntersecting
+  }).observe(header)
+}
+</script>
