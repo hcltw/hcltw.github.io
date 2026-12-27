@@ -5,11 +5,11 @@
   <div class="identity">
     <div class="eyebrow">{{ $a.role }}</div>
     <h1>Hsu-Chao Lai · <span lang="zh-Hant">賴旭昭</span></h1>
-    {{ range $a.organizations }}<a class="affiliation" href="{{ .url }}">{{ .name }}</a>{{ end }}
+    {{ range $a.organizations }}<a class="affiliation" href="{{ .url }}" {{ partial "link-target.html" .url | safeHTMLAttr }}>{{ .name }}</a>{{ end }}
     <div class="profiles">
       {{ range $i, $profile := $a.profiles }}
         {{ $label := index (slice "Email" "Google Scholar" "ORCID") $i }}
-        <a href="{{ .url }}" aria-label="{{ $label }}" title="{{ $label }}">
+        <a href="{{ .url }}" {{ partial "link-target.html" .url | safeHTMLAttr }} aria-label="{{ $label }}" title="{{ $label }}">
           {{ partial "stamp.html" $i }}
         </a>
       {{ end }}
@@ -44,7 +44,7 @@
               <button aria-pressed="{{ eq . "All" }}" type="button">{{ . }}</button>
             {{ end }}
           </div>
-          {{ range $talks }}{{ partial "talk.html" . }}{{ end }}
+          <div class="talk-list">{{ range $talks }}{{ partial "talk.html" . }}{{ end }}</div>
         </div>
       </dialog>
     {{ end }}
@@ -66,6 +66,7 @@ if (talks) {
   const filters = talks.querySelectorAll('.filters button')
   filters.forEach(button => button.onclick = () => {
     filters.forEach(b => b.setAttribute('aria-pressed', b === button))
+    talks.querySelector(".talk-list").scrollTop = 0
     talks.querySelectorAll('[data-kind]').forEach(t => {
       t.hidden = button.textContent !== 'All' && t.dataset.kind !== button.textContent
     })

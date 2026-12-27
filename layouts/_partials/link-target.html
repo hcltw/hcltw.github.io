@@ -1,0 +1,4 @@
+{{- $url := urls.Parse . -}}
+{{- if and $url.Host (ne $url.Host (urls.Parse site.BaseURL).Host) (in (slice "http" "https" "") $url.Scheme) -}}
+  target="_blank" rel="noopener"
+{{- end -}}

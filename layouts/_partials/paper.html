@@ -11,14 +11,14 @@
     {{ else if eq .name "arXiv" }}{{ $arxiv = .url }}
     {{ else if eq .name "URL" }}{{ $source = .url }}{{ end }}
   {{ end }}
-  {{ if $.detail }}<h1>{{ .Title }}</h1>{{ else }}<h3><a href="{{ $source }}">{{ .Title }}</a></h3>{{ end }}
+  {{ if $.detail }}<h1>{{ .Title }}</h1>{{ else }}<h3><a href="{{ $source }}" {{ partial "link-target.html" $source | safeHTMLAttr }}>{{ .Title }}</a></h3>{{ end }}
 <p>{{ range $i,$name := .Params.authors }}{{ if $i }}, {{ end }}{{ if eq $name "Hsu-Chao Lai" }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
 <p>{{ .Params.publication | markdownify }} · {{ .Date.Year }}</p>
   <div class="paper-links">
     {{ $urls := dict "DOI" $doi "Cite" $cite "PDF" $pdf "arXiv" $arxiv }}
     {{ range $label := slice "DOI" "Cite" "PDF" "arXiv" }}
       {{ with index $urls $label }}
-        <a href="{{ . }}"{{ if eq $label "Cite" }} download{{ end }}>{{ $label }}</a>
+        <a href="{{ . }}" {{ partial "link-target.html" . | safeHTMLAttr }}{{ if eq $label "Cite" }} download{{ end }}>{{ $label }}</a>
       {{ else }}
         <span aria-disabled="true">{{ $label }}</span>
       {{ end }}
