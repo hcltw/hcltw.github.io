@@ -1,6 +1,6 @@
 {{ define "main" }}
 <link rel="stylesheet" href="/atlas/leaflet.css?v=country2">
-<link rel="stylesheet" href="/atlas/cards.css?v=country2">
+<link rel="stylesheet" href="/atlas/cards.css?v=zh2">
 <section class="pc">
 <h1>Postcards <svg viewBox="0 0 96 54" width="91" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><g transform="rotate(-12 29 27)"><circle cx="29" cy="27" r="24"/><circle cx="29" cy="27" r="20" stroke-dasharray="2 2"/><path d="M13 33l11-13 8 9 5-5 8 9z"/><circle cx="34" cy="18" r="3"/></g>{{ range seq 3 }}<path transform="translate(0 {{ mul . 6 }})" d="M44 15c16 9 27-11 50 0"/>{{ end }}</svg></h1>
 <p class="intro">Little pieces of the world, through my lens.</p>
@@ -11,13 +11,15 @@
 <select id="year" aria-label="Year"><option value="">All years</option></select></div>
 <div id="wall">
 {{ range hugo.Data.cards }}
-<a href="/atlas/{{ .id }}.webp" data-place="{{ .place }}" data-city="{{ .city }}" data-country="{{ .country }}" data-year="{{ substr .date 0 4 }}" data-date="{{ .date }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}"><img width="{{ .w }}" height="{{ .h }}" loading="lazy" src="/atlas/{{ .id }}-s.webp" alt="{{ .place }}, {{ .country }} · {{ .id }}"></a>
+<a href="/atlas/{{ .id }}.webp" data-place="{{ .place }}" data-zh="{{ .zh }}" data-city="{{ .city }}" data-country="{{ .country }}" data-year="{{ substr .date 0 4 }}" data-date="{{ .date }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}"><img width="{{ .w }}" height="{{ .h }}" loading="lazy" src="/atlas/{{ .id }}-s.webp" alt="{{ .place }}, {{ .country }} · {{ .id }}"></a>
 {{ end }}
 </div>
 <p id="empty" hidden>No photos match these filters. <button>Show all</button></p>
+<p class="photo-rights"><small>All photographs © Hsu-Chao Lai. All rights reserved.</small></p>
 <dialog id="viewer" aria-label="Photo viewer"><div id="stage"><img alt=""></div><button aria-label="Close" id="close">×</button><button aria-label="Previous photo" id="prev">‹</button><button aria-label="Next photo" id="next">›</button><div id="info" aria-live="polite"></div></dialog>
 </section>
 <script defer src="/atlas/leaflet.js?v=country2"></script>
 <script defer src="/atlas/world.js?v=country3"></script>
-<script defer src="/atlas/cards.js?v=country2"></script>
+<script defer src="/atlas/cards.js?v=zh1"></script>
 {{ end }}
+

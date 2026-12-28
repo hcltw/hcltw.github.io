@@ -22,7 +22,13 @@ function show(i){
  const a=slides[index],d=a.dataset
  stage.className=''
  image.src=a.href;image.alt=a.firstElementChild.alt
- $('#info').textContent=d.place+' · '+d.country+'　'+d.date.replace(/(....)(..)(..)/,'$1.$2.$3')+'　'+(index+1)+' / '+slides.length
+ const caption=$('#info')
+ const name=document.createElement('span')
+ name.lang='zh-Hant-TW'
+ name.textContent=d.zh||''
+ const meta=document.createElement('small')
+ meta.textContent=[d.date.replace(/(....)(..)(..)/,'$1.$2.$3'),slides.length>1?(index+1)+' / '+slides.length:''].filter(Boolean).join('　')
+ caption.replaceChildren(name,(d.zh?' · ':'')+d.place,meta)
  $('#next').hidden=$('#prev').hidden=slides.length===1
 }
 for(const a of all)a.onclick=e=>{e.preventDefault();viewer.onclose=null;slides=list;show(list.indexOf(a));viewer.showModal()}
