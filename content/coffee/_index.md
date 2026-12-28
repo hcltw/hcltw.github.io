@@ -1,4 +1,4 @@
 ---
 title: Coffee
-type: reserved
+type: coffee
 ---

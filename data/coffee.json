@@ -1,0 +1,88 @@
+[
+  {
+    "id": "R001",
+    "name": "Coffee blablabla",
+    "local": "大坪林店",
+    "city": "New Taipei City",
+    "country": "Taiwan",
+    "lat": 24.9830784,
+    "lon": 121.5410747,
+    "rating": 4.5,
+    "url": "https://maps.app.goo.gl/B2khmmve4P7iKwJ57",
+    "beans": [
+      {
+        "id": "B002",
+        "origin": "Ethiopia",
+        "region": "Yirgacheffe",
+        "roast": "Nordic roast",
+        "process": "",
+        "notes": "White Floral, Fardenia, and a bit of citrus"
+      },
+      {
+        "id": "B003",
+        "origin": "Ethiopia",
+        "region": "Sidamo",
+        "roast": "Nordic roast",
+        "process": "Natural",
+        "notes": "Strong brown sugar and full body"
+      }
+    ]
+  },
+  {
+    "id": "R002",
+    "name": "DrinkEat Coffee Roasters",
+    "local": "君飲咖啡",
+    "city": "New Taipei City",
+    "country": "Taiwan",
+    "lat": 24.98097,
+    "lon": 121.5375387,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/kbK8fafSk6HdMM127",
+    "beans": []
+  },
+  {
+    "id": "R003",
+    "name": "DrinkHolic",
+    "local": "嗜飲者咖啡廳",
+    "city": "New Taipei City",
+    "country": "Taiwan",
+    "lat": 24.978645,
+    "lon": 121.5412474,
+    "rating": 4.1,
+    "url": "https://maps.app.goo.gl/chn7NUjcoMcAHy9eA",
+    "beans": []
+  },
+  {
+    "id": "R004",
+    "name": "COYOTE Roastery",
+    "local": "",
+    "city": "Kyoto",
+    "country": "Japan",
+    "lat": 35.0301907,
+    "lon": 135.7739632,
+    "rating": 4.8,
+    "url": "https://maps.app.goo.gl/xUQhTuXHsviF3MT28",
+    "beans": [
+      {
+        "id": "B001",
+        "origin": "El Salvador",
+        "region": "",
+        "roast": "Light",
+        "process": "Natural",
+        "notes": "Orange and a touch of candy"
+      }
+    ]
+  },
+  {
+    "id": "R005",
+    "name": "Kurasu Kyoto Stand",
+    "local": "",
+    "city": "Kyoto",
+    "country": "Japan",
+    "lat": 34.9863776,
+    "lon": 135.7538511,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/i86KBS7MFMrbDeJa6",
+    "beans": []
+  }
+]
