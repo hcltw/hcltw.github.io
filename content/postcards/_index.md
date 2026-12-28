@@ -1,4 +1,4 @@
 ---
 title: Postcards
-type: reserved
+type: postcards
 ---

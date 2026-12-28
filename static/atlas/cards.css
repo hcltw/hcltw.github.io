@@ -1,0 +1,51 @@
+.site-main:has(.pc){--wrapper-width:70rem;padding-block-start:2.2rem}
+.pc h1{display:flex;align-items:center;gap:1rem;margin:0}
+.pc h1 svg{color:var(--stamp);width:1.6em;transform:rotate(-6deg)}
+.pc .intro{margin:.4rem 0 1.55rem;color:var(--color-secondary);font-size:1.15rem}
+.pc [hidden]{display:none!important}
+#atlas{height:clamp(320px,32vw,415px);background:#d5e5e7 url(/paper.svg);isolation:isolate;border-radius:9px;box-shadow:inset 0 0 0 1px #28484220;font-family:var(--font-body);z-index:0}
+#atlas .leaflet-bar{border:1px solid #39645c35;box-shadow:none}
+#atlas .leaflet-bar a{background:#fafbf8;color:#39645c;text-decoration:none;width:34px;height:34px;line-height:34px}
+#atlas .leaflet-control-attribution{background:transparent;color:#445f61;margin:0 6px 4px}
+#atlas .leaflet-popup-content{margin:8px;font-size:16px;line-height:1.4}
+#atlas .leaflet-popup-content-wrapper{border-radius:5px;background:#fafaf7}
+#atlas .leaflet-popup-close-button{background:white;border-radius:50%;top:-7px;right:-7px}
+#empty button{cursor:pointer;color:#39645c;background:none;border:none;text-decoration:underline;padding:4px 0;font:inherit}
+.dot{background:#39645c;border:2px solid #fff;border-radius:50%;box-shadow:0 2px 5px #25473e55;color:white;display:grid;place-items:center;font:600 17px var(--font-body)}
+.dot.multi{background:#a04732;outline:1px dashed #a04732;outline-offset:2px}
+.dot:hover,.dot:focus{background:#c53d25}
+#atlas .label{background:none;border:0;box-shadow:none;font:600 15px var(--font-body);color:#294341;text-shadow:0 0 3px white,0 0 4px white;pointer-events:none}
+#atlas .label:before{display:none}
+#atlas .sea{font:italic 15px var(--font-heading);letter-spacing:.22em;text-align:center;color:#537c88;pointer-events:none}
+#browse{display:flex;align-items:center;gap:12px;margin:2rem 0 1.2rem;flex-wrap:wrap;scroll-margin-top:16px}
+#browse h2{margin:0 auto 0 0}
+#browse select{border:1px solid #bec8c2;background:transparent;font:500 1rem var(--font-body);color:#324f4a;padding:6px 12px;border-radius:5px;cursor:pointer}
+#wall{columns:3;column-gap:18px}
+#wall a{display:block;break-inside:avoid;margin:0 0 18px;cursor:zoom-in}
+#wall img{width:100%;display:block;height:auto;margin:0;border-radius:0}
+#wall a:hover img{filter:brightness(1.055)}
+body:has(#viewer[open]){overflow:hidden}
+#viewer{position:fixed;inset:0;padding:0;border:0;margin:auto;width:100%;height:100dvh;max-width:none;max-height:none;background:#121816f7;color:white}
+#stage{height:calc(100% - 52px);overflow:auto;display:flex}
+#stage img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;flex:none}
+#stage.zoom img{max-width:none;max-height:none;cursor:zoom-out}
+#viewer button{position:absolute;border:0;border-radius:50%;width:44px;height:44px;background:#1c2627a8;color:white;font:32px/1 sans-serif;cursor:pointer}
+#close{right:12px;top:12px}#prev,#next{top:46%}#prev{left:12px}#next{right:12px}
+#info{text-align:center;font-size:16px;line-height:1.3;padding:4px}
+@media(max-width:800px){#wall{columns:2}#browse h2{width:100%}}
+@media(max-width:560px){#wall{columns:1}#browse{gap:8px;margin-top:1.5rem}#browse select{flex:1}#atlas{height:300px}.pc .intro{font-size:1.04rem}.site-main:has(.pc){padding-top:1.4rem}#atlas .sea{display:none}}
+
+#atlas canvas,#atlas .leaflet-overlay-pane svg{max-width:none!important;max-inline-size:none!important;max-height:none!important}#atlas .leaflet-bar a[title="Reset map"]{font-size:22px}#wall img{max-inline-size:100%}
+.peek-frame{position:relative}
+.peek button{border:0;padding:0;display:block}
+.peek-photo{width:100%;background:transparent;cursor:zoom-in}
+.peek-photo img{width:100%;height:183px;object-fit:contain;margin:0;display:block}
+.peek-caption{display:flex;align-items:center;justify-content:space-between;padding:6px 4px 0;line-height:1.3}
+.peek-caption span{color:#596360;font-size:14px;font-variant-numeric:tabular-nums}
+.peek-arrow{position:absolute;top:50%;transform:translateY(-50%);left:2px;background:#fafaf7eb;color:#29463f;border-radius:50%;width:34px;height:34px;font:28px/30px Arial,sans-serif;cursor:pointer;box-shadow:0 1px 4px #243a3822}
+.peek-arrow:last-child{left:auto;right:2px}
+.peek-arrow:hover{background:#39645c;color:white}
+@media(max-width:560px){.peek-photo img{height:158px}}
+
+#atlas:not(.ready){background:#d5e5e7 url(fallback.svg) center / contain no-repeat}
+@media(max-width:610px){#atlas .leaflet-top.leaflet-left{display:flex;align-items:flex-start}#atlas .leaflet-control-zoom{display:flex}#atlas .leaflet-control-zoom-in{border-bottom:0;border-right:1px solid #ccc}}
