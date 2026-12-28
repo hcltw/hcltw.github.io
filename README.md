@@ -9,4 +9,4 @@ This is my [personal website](https://hcltw.github.io/). You can also visit my l
 - [Leaflet](https://leafletjs.com/) powers the interactive map with public-domain map data from [Natural Earth](https://www.naturalearthdata.com/).
 - [Google Fonts](https://fonts.google.com/) provides Lora, Source Sans 3, Noto Serif TC, Nunito, Nunito Sans, Inter, and Manrope.
 
-Built in collaboration with GPT-6.3 Medium (Cowork).
+Built in collaboration with GPT-6.3 Medium.
