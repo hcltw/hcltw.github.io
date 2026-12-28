@@ -11,14 +11,18 @@
 <select id="year" aria-label="Year"><option value="">All years</option></select></div>
 <div id="wall">
 {{ range hugo.Data.cards }}
-<a href="/atlas/{{ .id }}.webp" data-place="{{ .place }}" data-zh="{{ .zh }}" data-city="{{ .city }}" data-country="{{ .country }}" data-year="{{ substr .date 0 4 }}" data-date="{{ .date }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}"><img width="{{ .w }}" height="{{ .h }}" loading="lazy" src="/atlas/{{ .id }}-s.webp" alt="{{ .place }}, {{ .country }} · {{ .id }}"></a>
+{{ $photo := resources.Get (printf "postcards/%s.webp" .id) }}
+{{ if not $photo }}{{ errorf "Missing postcard %s" .id }}{{ end }}
+{{ $thumb := $photo.Fit "840x840 webp q85" | resources.Copy (printf "atlas/%s-s.webp" .id) }}
+<a href="/atlas/{{ .id }}.webp" data-place="{{ .place }}" data-zh="{{ .zh }}" data-city="{{ .city }}" data-country="{{ .country }}" data-year="{{ substr .date 0 4 }}" data-date="{{ .date }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}"><img width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" loading="lazy" src="{{ $thumb.RelPermalink }}" alt="{{ .place }}, {{ .country }} · {{ .id }}"></a>
 {{ end }}
 </div>
 <p id="empty" hidden>No photos match these filters. <button>Show all</button></p>
 <dialog id="viewer" aria-label="Photo viewer"><div id="stage"><img alt=""></div><button aria-label="Close" id="close">×</button><button aria-label="Previous photo" id="prev">‹</button><button aria-label="Next photo" id="next">›</button><div id="info" aria-live="polite"></div></dialog>
 </section>
+<script defer src="/atlas/maps.js"></script>
 <script defer src="/atlas/leaflet.js?v=country2"></script>
 <script defer src="/atlas/world.js?v=country3"></script>
-<script defer src="/atlas/cards.js?v=taiwan2"></script>
+<script defer src="/atlas/cards.js?v=collections1"></script>
 {{ end }}
 

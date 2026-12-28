@@ -4,6 +4,12 @@ locale: en-US
 enableRobotsTXT: true
 disableKinds: [taxonomy, term]
 module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static/atlas
+      target: assets/postcards
+      files: "P*.webp"
   imports:
     - path: github.com/maxfettinger/fieldnotes
 params:

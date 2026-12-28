@@ -10,7 +10,7 @@ for(const type of ['contextmenu','dragstart']){
  collection.addEventListener(type,preventPhotoAction,true)
 }
 for(const el of [country,year]){
- const items=[...new Set(all.map(a=>a.dataset[el.id]))].sort()
+ const items=[...new Set(all.map(a=>a.dataset[el.id]).filter(Boolean))].sort()
  if(el===year)items.reverse()
  for(const x of items)el.add(new Option(x,x))
  el.onchange=filter
@@ -24,7 +24,7 @@ function filter(){
  $('#empty').hidden=!!list.length
  if(map){map.closePopup();reset()}
 }
-$('#empty button').onclick=()=>{country.value=year.value='';filter();reset()}
+$('#empty button').onclick=()=>{country.value=year.value='';filter()}
 function show(i){
  index=(i+slides.length)%slides.length
  const a=slides[index],d=a.dataset
@@ -50,7 +50,7 @@ stage.onclick=e=>{if(e.target!==image)return viewer.close()
 let touch
 stage.ontouchstart=e=>touch=e.touches[0]
 stage.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(!stage.className&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY))show(index+(dx<0?1:-1))}
-if(!window.L||!window.coasts)return
+if(!window.L||!window.coasts||!window.collectionMaps)return
 // Use the copy of each longitude nearest Taiwan, including the UK west of Asia.
 const homeCenter=L.latLng(23.7,121)
 const homeLongitude=lon=>lon+360*Math.round((homeCenter.lng-lon)/360)
@@ -81,11 +81,13 @@ function focusCountry(name){
  map.fitBounds(bounds,{padding,animate:false})
  pins()
 }
+const located=a=>a.dataset.lat!==''&&a.dataset.lon!==''
 function reset(){
  if(!map)return
  clearFocus()
  if(country.value && window.regions[country.value])return focusCountry(country.value)
- const points=(list.length?list:all).map(point)
+ const points=(list.length?list:all).filter(located).map(point)
+ if(!points.length){map.setView(homeCenter,2);if(layer)pins();return}
  if(country.value||year.value){
   map.fitBounds(points,{padding:[39,36],maxZoom:2.4,animate:false})
  }else{
@@ -105,6 +107,7 @@ function pins(){
  layer.clearLayers()
  const groups=[],overview=!focus && map.getZoom()<3
  for(const a of list){
+ if(!located(a))continue
  const d=a.dataset,ll=point(a),p=map.latLngToLayerPoint(ll)
  if(focus && d.country!==focus)continue
  const separate=focus==='UK'
@@ -173,11 +176,10 @@ function pins(){
 }
 const worldBounds=L.latLngBounds([[-84,-180],[84,422]])
 function limitWorldZoom(){
- const height=map.project(worldBounds.getSouthWest(),0).y-map.project(worldBounds.getNorthEast(),0).y
- map.setMinZoom(map.getScaleZoom(map.getSize().y/height,0))
+ map.setMinZoom(collectionMaps.minZoom(map,worldBounds))
 }
 try{
-map=L.map('atlas',{preferCanvas:false,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:38,wheelDebounceTime:30,attributionControl:false,maxZoom:12,maxBounds:worldBounds,maxBoundsViscosity:1,bounceAtZoomLimits:false})
+map=L.map('atlas',{...collectionMaps.options,wheelPxPerZoomLevel:38,maxZoom:12,maxBounds:worldBounds})
 limitWorldZoom()
 reset()
 L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('Natural Earth').addTo(map)
@@ -187,7 +189,7 @@ home.addTo(map)
 // Extend the Pacific-centered basemap westward on wide screens.
 const west=window.coasts.filter(p=>p[0][0][0]>=180&&p[0][0][0]<325)
  .map(p=>p.map(ring=>ring.map(([x,y])=>[x-360,y])))
-L.geoJSON({type:'MultiPolygon',coordinates:window.coasts.concat(west)},{interactive:false,style:{fillColor:'#eff0e6',fillOpacity:1,color:'#a7bab0',weight:.75,smoothFactor:.45}}).addTo(map)
+collectionMaps.land(window.coasts.concat(west),{color:"#a7bab0",weight:.75,smoothFactor:.45}).addTo(map)
 L.marker([15,184],{interactive:false,keyboard:false,icon:L.divIcon({className:'sea',html:'Pacific Ocean',iconSize:[200,26]})}).addTo(map)
 layer=L.layerGroup().addTo(map);map.on('zoomend',pins);map.on('resize',()=>{limitWorldZoom();focus?focusCountry(focus):reset()});pins()
  new ResizeObserver(()=>map.invalidateSize()).observe($('#atlas'))

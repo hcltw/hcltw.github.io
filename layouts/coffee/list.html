@@ -33,7 +33,7 @@
 <h2>{{ .name }}</h2>{{ with .local }}<div class="local" lang="zh-Hant">{{ . }}</div>{{end}}
 <div class="town">{{ .city }}, {{ .country }}</div>
 </div>
-<div class="visit"><span>Worth visiting <span aria-hidden="true">★</span> {{ printf "%.1f" (float .rating) }}</span><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
+<div class="visit">{{ if ne .rating nil }}<span>Worth visiting <span aria-hidden="true">★</span> {{ printf "%.1f" (float .rating) }}</span>{{ end }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
 {{ with .comment }}<p class="drink-note">{{ . }}</p>{{ end }}
 {{ with .beans }}
 <div class="bean-head"><span>Beans</span><span>{{ printf "%02d" (len .) }}</span></div>
@@ -69,5 +69,7 @@
 <div id="bean-count"></div><h3 id="bean-title"></h3><div id="bean-rows"></div></div>
 </dialog></section>
 </section>
-<script defer src="/atlas/leaflet.js"></script><script defer src="/atlas/world.js"></script><script defer src="/coffee/notes.js?v=height1"></script><script defer src="/coffee/flags.js"></script><script defer src="/coffee/tasting.js?v=flags"></script>
+<script defer src="/atlas/maps.js"></script>
+<script defer src="/coffee/catalog.js"></script>
+<script defer src="/atlas/leaflet.js"></script><script defer src="/atlas/world.js"></script><script defer src="/coffee/notes.js?v=collections1"></script><script defer src="/coffee/flags.js"></script><script defer src="/coffee/tasting.js?v=collections1"></script>
 {{end}}

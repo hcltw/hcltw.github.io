@@ -75,3 +75,8 @@ Desktop.ini
 
 *.log
 npm-debug.log*
+
+# Local collection inputs and Python cache
+*.xlsx
+.fieldnotes-photos.json*
+__pycache__/

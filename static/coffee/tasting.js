@@ -97,13 +97,7 @@ const levels=[
 const roastKey=b=>values(b,'roast').toLowerCase().replace(/ roast$/,'').replace(/[ _]/g,'-')
 const palette=['#39645c','#ad513b','#b48a49','#616b89','#845367','#63817c','#707a74']
 // Flag-inspired hues stay with each country when its share changes.
-const flagColors={
- Ethiopia:'#16814a','El Salvador':'#2454af',Brazil:'#f4c632',Colombia:'#173970',
- Indonesia:'#d9302c',Kenya:'#005436',Peru:'#ac1039',Guatemala:'#6eb3db',
- Honduras:'#259ac3','Costa Rica':'#b92443',Panama:'#14498e',Rwanda:'#39a2d1',
- Burundi:'#ca3347',Tanzania:'#128741',Uganda:'#efbd2e',India:'#ec903f',
- Taiwan:'#283e92',Vietnam:'#ce302c',Mexico:'#00704f',Nicaragua:'#2765b6'
-}
+const {origins:flagColors,processes}=window.coffeeCatalog||{origins:{},processes:{}}
 const originLimit=10
 // Expand only the free edge, keeping labels and neighboring slices in place.
 function highlight(target,path){
@@ -193,8 +187,9 @@ for(const k of ['origin','process']){
   if(d.name==='Unknown')d.color='#707e79'
   else if(k==='origin'){
    d.color=flagColors[d.name]||palette[i%6]
-   d.light=['Brazil','Guatemala','Honduras','Rwanda','Uganda','India'].includes(d.name)
-  }else d.color=({Washed:'#287a9b',Natural:'#ad513b',Infused:'#39645c'})[d.name]||palette[i%6]
+   const [r,g,b]=d.color.slice(1).match(/../g).map(x=>parseInt(x,16))
+   d.light=.299*r+.587*g+.114*b>153
+  }else d.color=processes[d.name]||palette[i%6]
  })
  if(k==='origin')ring('origins','Origins',data,'Origin')
  else ring('methods','Processing|methods',data,'Process')
