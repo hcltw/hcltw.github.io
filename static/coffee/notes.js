@@ -4,7 +4,7 @@ const notes=$('#notes'),cards=many('#notes article'),finder=$('.finder')
 let active=cards[0],area=active.dataset.area,map,base,pins
 const compact=()=>matchMedia('(max-width:850px)').matches
 const locationOf=el=>[+el.dataset.lat,+el.dataset.lon]
-const bounds={...{"taichung": [[24.127, 120.604], [24.19, 120.72]], "kaohsiung": [[22.614, 120.278], [22.646, 120.327]], "sydney": [[-33.901, 151.173], [-33.87, 151.22]], "losangeles": [[33.987, -118.458], [34.02, -118.408]], "glendale": [[34.134, -118.278], [34.166, -118.228]], "sanantonio": [[29.411, -98.502], [29.443, -98.452]]},newtaipeicity:[[24.966,121.523],[24.994,121.556]],kyoto:[[34.96,135.70],[35.055,135.82]]}
+const bounds={...{"azumino": [[36.31898, 137.84338], [36.34898, 137.89538]], "yokohama": [[35.43369, 139.63319], [35.44969, 139.66319]], "tokyo": [[35.66883, 139.75876], [35.68483, 139.78876]], "kanazawa": [[36.56043, 136.6366], [36.58208, 136.68274]], "beppu": [[33.26381, 131.47856], [33.29381, 131.53056]], "aso": [[32.87105, 131.02833], [32.90105, 131.08033]], "kumamoto": [[32.79315, 130.69372], [32.80915, 130.72372]], "rome": [[41.89027, 12.46043], [41.9075, 12.49239]], "chicago": [[41.86789, -87.64733], [41.88526, -87.61406]], "pasadena": [[34.13671, -118.14571], [34.15271, -118.11571]], "seattle": [[47.65109, -122.36921], [47.66709, -122.33921]]},...{"taichung": [[24.127, 120.604], [24.19, 120.72]], "kaohsiung": [[22.614, 120.278], [22.646, 120.327]], "sydney": [[-33.901, 151.173], [-33.87, 151.22]], "losangeles": [[33.987, -118.458], [34.02, -118.408]], "glendale": [[34.134, -118.278], [34.166, -118.228]], "sanantonio": [[29.411, -98.502], [29.443, -98.452]]},newtaipeicity:[[24.966,121.523],[24.994,121.556]],kyoto:[[34.948,135.61],[35.069,135.92]]}
 const names=Object.fromEntries(cards.map(c=>[c.dataset.area,c.dataset.city]))
 const overviewPoint=c=>[+c.dataset.lat,(360+Number(c.dataset.lon))%360]
 const fits=()=>cards.filter(c=>c.dataset.area===area)
@@ -114,10 +114,28 @@ function drawPins(){
   const title=world?country:c.querySelector('h2').textContent.replace(' – Dapinglin','').replace(' Coffee Roasting Co.','').replace(' and Brew Bar','')
   const html=world?String(cards.filter(a=>a.dataset.country===country).length):'<svg aria-hidden="true"><use href="#cup"/></svg>'
   const point=world?overviewPoint(c):locationOf(c)
-  const m=L.marker(point,{icon:L.divIcon({className:'pin'+(chosen?' active':''),html,iconSize:[35,35]}),title}).addTo(pins)
+  // Separate nearby Kyoto icons while keeping their geographic coordinates.
+  let dx=0
+  if(!world&&city==='kyoto'&&['R005','R019'].includes(c.dataset.id)){
+   const pair=visible.filter(a=>['R005','R019'].includes(a.dataset.id))
+   if(pair.length===2){
+    const [a,b]=pair.map(el=>map.latLngToLayerPoint(locationOf(el)))
+    dx=Math.max(0,(46-Math.abs(a.x-b.x))/2)*(c.dataset.id==='R005'?-1:1)
+   }
+  }
+  const m=L.marker(point,{icon:L.divIcon({className:'pin'+(chosen?' active':''),html,iconSize:[35,35],iconAnchor:[17.5-dx,17.5]}),title}).addTo(pins)
+  if(world&&['Taiwan','Japan'].includes(country)){
+   const east=visible.filter(a=>['Taiwan','Japan'].includes(a.dataset.country))
+   if(east.length===2){
+    const [a,b]=east.map(el=>map.latLngToLayerPoint(overviewPoint(el)))
+    dx=Math.max(0,(38-Math.abs(a.x-b.x))/2)*(country==='Japan'?1:-1)
+    m.getElement().style.translate=dx+'px 0'
+   }
+  }
   m.getElement().setAttribute('aria-label',title)
-  let side=world?({Taiwan:'bottom',Japan:'top',USA:'bottom',Australia:'bottom'})[country]:short?'bottom':'right'
-  if(!world&&city==='kyoto')side=short?'top':'right'
+  let side=world?({Taiwan:'bottom',Japan:'top',USA:'bottom',Australia:'bottom',Italy:'right'})[country]:short?'bottom':'right'
+  if(!world&&city==='kyoto')side=c.dataset.id==='R005'?(short?'bottom':'left'):short?'top':'right'
+  if(!world&&['rome','chicago','kanazawa'].includes(city))side=c===visible[0]?'top':'bottom'
   if(!world&&city==='taichung')side=({R006:'bottom',R007:'top',R008:'bottom'})[c.dataset.id]
   const offset=side==='right'?[17,0]:side==='left'?[-17,0]:side==='bottom'?[0,17]:[0,-17]
   if(short&&!world&&map.getSize().x<440){
@@ -126,8 +144,8 @@ function drawPins(){
    if(c.dataset.id==='R007')offset[0]=-20
   }
   if(world&&map.getSize().x<500&&country==='Taiwan')offset[0]=8
+  offset[0]+=dx
   m.bindTooltip(title,{permanent:true,direction:side,offset,className:'shop'+(chosen?' on':''),opacity:1})
-  if(world&&short&&country==='Taiwan')offset[0]=10
   if(world&&countries.get(country).size>1){
    const list=document.createElement('div')
    list.className='city-list'
@@ -139,22 +157,24 @@ function drawPins(){
     b.onclick=()=>setArea(stores[0].dataset.area)
     list.append(b)
    }
-   m.bindPopup(list,{minWidth:158})
+   m.bindPopup(list,{minWidth:185,maxHeight:Math.max(96,Math.min(300,map.latLngToContainerPoint(point).y-82)),autoPanPadding:[10,10]})
   }else m.on('click',()=>world?setArea(city):select(c))
  }
 }
 function fit(){
  const w=map.getSize().x,h=map.getSize().y
  const panel=compact()||notes.hidden?0:notes.offsetWidth+52
- const center=area==='world'? [3,190]:L.latLngBounds(fits().map(locationOf)).getCenter()
- const points=area==='world'?[[-37,117],[40,263]]:fits().map(locationOf)
+ const center=area==='world'? [4,138]:L.latLngBounds(fits().map(locationOf)).getCenter()
+ const points=area==='world'?[[-37,12],[48,273]]:fits().map(locationOf)
  map.setMinZoom(0);map.setMaxZoom(20)
  const z=map.getBoundsZoom(L.latLngBounds(points),false,area==='world'?[compact()?92:165,compact()?155:140]:[panel+(compact()?130:Math.min(335,w-panel-150)),compact()?190:212])
  const max=area==='world'?4:area==='kyoto'?13.65:area==='newtaipeicity'?17.1:area==='taichung'?14.8:15.55
- const zoom=fits().length===1?max:Math.min(z,max)
- streetExit=zoom-0.32
+ // Keep the viewport inside the local image, even at the widest zoom.
+ const cover=area==='world'?0:map.getBoundsZoom(L.latLngBounds(bounds[area]),true)+0.01
+ const zoom=Math.max(cover+.05,fits().length===1?max:Math.min(z,max))
+ streetExit=Math.max(cover,zoom-0.32)
  map.setMinZoom(area==='world'?Math.max(0,zoom-2):streetExit)
- map.setMaxZoom(area==='world'?7:max+1.35)
+ map.setMaxZoom(area==='world'?7:Math.max(max+1.35,zoom+1))
  const dx=compact()||area==='world'?0:(panel+78)/2
  const shift=map.project(center,zoom).add([dx,compact()?-16:-8])
  map.setView(map.unproject(shift,zoom),zoom,{animate:false})
@@ -194,9 +214,13 @@ for(const item of many('#notes details')){
 }
 let switching=false,streetExit=0
 const layers={}
+const census='U.S. Census Bureau · TIGER/Line 2024 · Natural Earth'
 function setArea(next,keepNotes=false){
  switching=true
+ map.stop()
+ if(area)credits.removeAttribution(['seattle','chicago'].includes(area)?census:osm)
  area=next
+ credits.addAttribution(['seattle','chicago'].includes(area)?census:osm)
  if(!keepNotes)hideNotes()
 
  map.closePopup();base.clearLayers();map.setMaxBounds(null)
@@ -206,16 +230,17 @@ function setArea(next,keepNotes=false){
   layers.world.addTo(base)
   map.setMaxBounds([[-84,-35],[84,380]])
  }else{
-  layers[area]??=L.imageOverlay(new URL((area==='newtaipeicity'?'xindian':area)+'.webp',path).href,bounds[area],{interactive:false})
+  layers[area]??=L.imageOverlay(new URL((area==='newtaipeicity'?'xindian':area)+'.webp'+(area==='kyoto'?'?v=2':''),path).href,bounds[area],{interactive:false})
   layers[area].addTo(base)
   map.setMaxBounds(bounds[area])
  }
  fit();drawPins();switching=false
 }
 if(!window.L||!window.coasts){$('.map-side').hidden=true;return}
-map=L.map('coffee-map',{zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:32,wheelDebounceTime:24,attributionControl:false,zoomAnimation:false})
+map=L.map('coffee-map',{maxBoundsViscosity:1,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:32,wheelDebounceTime:24,attributionControl:false,zoomAnimation:false})
 base=L.layerGroup().addTo(map);pins=L.layerGroup().addTo(map)
-L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Natural Earth').addTo(map)
+const credits=L.control.attribution({position:'bottomleft',prefix:false}).addTo(map)
+const osm='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Natural Earth'
 
 setArea('world')
 map.on('zoomend',()=>{
@@ -225,7 +250,7 @@ map.on('zoomend',()=>{
  }else if(area==='world'&&map.getZoom()>=6.95){
   const nearest=cards.filter(c=>map.getBounds().contains(overviewPoint(c))).sort((a,b)=>map.distance(map.getCenter(),overviewPoint(a))-map.distance(map.getCenter(),overviewPoint(b)))[0]
   if(nearest)setArea(nearest.dataset.area)
- }
+ }else if(area==='kyoto'||area==='world')drawPins()
 })
 let width=0,height=0
 new ResizeObserver(()=>{
@@ -233,7 +258,7 @@ new ResizeObserver(()=>{
  if(box.offsetWidth===width&&box.offsetHeight===height)return
  const widthChanged=width!==box.offsetWidth
  width=box.offsetWidth;height=box.offsetHeight
- if(!widthChanged){map.invalidateSize({animate:false,pan:false});return}
+ if(!widthChanged&&height<map.getSize().y){map.invalidateSize({animate:false});return}
  map.invalidateSize({animate:false});fit();drawPins()
 }).observe($('#coffee-map'))
 })()

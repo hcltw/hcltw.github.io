@@ -230,5 +230,203 @@
     "url": "https://maps.app.goo.gl/CsLpM9trNRoG4GHs7",
     "comment": "Loved it at the café, but I couldn’t quite get it to taste the same at home.",
     "beans": []
+  },
+  {
+    "id": "R014",
+    "name": "Sawamura Coffee",
+    "city": "Azumino",
+    "country": "Japan",
+    "lat": 36.3339823,
+    "lon": 137.8693827,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/SuP8bMaZLcnWFgmdA",
+    "comment": "The coffee’s really, really good, but it’s pricey and a bit out of the way.",
+    "beans": []
+  },
+  {
+    "id": "R015",
+    "name": "Tsukikoya Specialty Coffee Roaster’s Shop",
+    "city": "Yokohama",
+    "country": "Japan",
+    "lat": 35.4416931,
+    "lon": 139.6481884,
+    "rating": 4.3,
+    "url": "https://maps.app.goo.gl/4CYCAZTou5qfYQgo8",
+    "comment": null,
+    "beans": [
+      {
+        "id": "B010",
+        "origin": "Indonesia",
+        "region": "Simalem",
+        "roast": "Light",
+        "process": "Infused",
+        "notes": "Strong strawberry note"
+      }
+    ]
+  },
+  {
+    "id": "R016",
+    "name": "BONGEN COFFEE Tokyo Nihonbashi",
+    "city": "Tokyo",
+    "country": "Japan",
+    "lat": 35.6768331,
+    "lon": 139.7737574,
+    "rating": 4.5,
+    "url": "https://maps.app.goo.gl/A4a6vLVQnvtEAFWi9",
+    "comment": "Full body of latte. Comfy location than Ginza.",
+    "beans": []
+  },
+  {
+    "id": "R017",
+    "name": "Nonstop Coffee Stand & Roastery",
+    "city": "Kanazawa",
+    "country": "Japan",
+    "lat": 36.57408,
+    "lon": 136.6677363,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/1ecTtmM5Vx9EVqhi9",
+    "comment": "Low-key but professional. Nice place to start a day.",
+    "beans": []
+  },
+  {
+    "id": "R018",
+    "name": "townsfolk coffee",
+    "city": "Kanazawa",
+    "country": "Japan",
+    "lat": 36.5684326,
+    "lon": 136.6515977,
+    "rating": 4,
+    "url": "https://maps.app.goo.gl/EicZw2Ew2uW7c6uw5",
+    "comment": "Average coffee but good place to kill time.",
+    "beans": []
+  },
+  {
+    "id": "R019",
+    "name": "Kanno Coffee – Kyoto Porta",
+    "city": "Kyoto",
+    "country": "Japan",
+    "lat": 34.9866345,
+    "lon": 135.7576265,
+    "rating": 4.1,
+    "url": "https://maps.app.goo.gl/wSqE5fovon7RdJpB8",
+    "comment": "Bitter sweet light roast americano. Good for grab-and-go.",
+    "beans": []
+  },
+  {
+    "id": "R020",
+    "name": "LA ARADA (3 CEDARS COFFEE)",
+    "city": "Beppu",
+    "country": "Japan",
+    "lat": 33.2788098,
+    "lon": 131.5045597,
+    "rating": 4.5,
+    "url": "https://maps.app.goo.gl/8tNV8SJjhCacijam9",
+    "comment": "Friendly staffs and high quality roast.",
+    "beans": [
+      {
+        "id": "B011",
+        "origin": "Kenya",
+        "region": "",
+        "roast": "",
+        "process": "",
+        "notes": "Strong cane sugar-like sweetness"
+      }
+    ]
+  },
+  {
+    "id": "R021",
+    "name": "Kusasenri Coffee Roastery",
+    "city": "Aso",
+    "country": "Japan",
+    "lat": 32.8860479,
+    "lon": 131.0543251,
+    "rating": 3.8,
+    "url": "https://maps.app.goo.gl/zAHg24Q9LWvhpGn67",
+    "comment": "Caffeine and warmness supplier…",
+    "beans": []
+  },
+  {
+    "id": "R022",
+    "name": "Coffeedot",
+    "city": "Kumamoto",
+    "country": "Japan",
+    "lat": 32.8011544,
+    "lon": 130.7087152,
+    "rating": 3.8,
+    "url": "https://maps.app.goo.gl/ekDDd7QEn1f4N4bT6",
+    "comment": "Dark-tone vibe is interesting",
+    "beans": []
+  },
+  {
+    "id": "R023",
+    "name": "La Casa del Caffè Tazza d’Oro",
+    "city": "Rome",
+    "country": "Italy",
+    "lat": 41.8994973,
+    "lon": 12.4773862,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/hpmao5NJGCc2zRQN6",
+    "comment": "Friendly staffs and bitter sweet espresso",
+    "beans": []
+  },
+  {
+    "id": "R024",
+    "name": "Sant’Eustachio Il Caffè",
+    "city": "Rome",
+    "country": "Italy",
+    "lat": 41.8982749,
+    "lon": 12.4754254,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/6d9RbfX4UXVfz6PN6",
+    "comment": "Vibrant atmosphere worth visting",
+    "beans": []
+  },
+  {
+    "id": "R025",
+    "name": "Hero Coffee and Bagel Bar",
+    "city": "Chicago",
+    "country": "USA",
+    "lat": 41.8758926,
+    "lon": -87.6290583,
+    "rating": 4,
+    "url": "https://maps.app.goo.gl/gFtMXNrpnxVcVME36",
+    "comment": "Cool place but average coffee",
+    "beans": []
+  },
+  {
+    "id": "R026",
+    "name": "Big Shoulders Coffee",
+    "city": "Chicago",
+    "country": "USA",
+    "lat": 41.877256,
+    "lon": -87.6323276,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/E1VjpHvK6Mkca2gr9",
+    "comment": "Good espresso beans",
+    "beans": []
+  },
+  {
+    "id": "R027",
+    "name": "The Boy & The Bear – Pasadena",
+    "city": "Pasadena",
+    "country": "USA",
+    "lat": 34.1447061,
+    "lon": -118.1307074,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/bNjJFikirvbB7A7EA",
+    "comment": "Calm and descent atmosphere",
+    "beans": []
+  },
+  {
+    "id": "R028",
+    "name": "Lighthouse Roasters",
+    "city": "Seattle",
+    "country": "USA",
+    "lat": 47.6590938,
+    "lon": -122.3542123,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/ZFh1uD5FHxkHQg3E9",
+    "comment": "Chill local store",
+    "beans": []
   }
 ]
