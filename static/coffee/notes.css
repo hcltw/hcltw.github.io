@@ -9,7 +9,7 @@
 .coffee-head h1{margin:0;display:flex;align-items:center;gap:.26em}
 .coffee-head h1 svg{width:1.18em;height:1em;color:var(--rust);transform:rotate(7deg)}
 .coffee-head p{margin:.3rem 0 0;color:#596360;font-size:1.14rem}
-.spread{isolation:isolate;position:relative;display:flex;justify-content:flex-end;align-items:center;min-height:clamp(580px,65vh,710px);padding:34px 32px 38px;overflow:hidden;border-radius:9px;background:#e7e9e3}
+.spread{isolation:isolate;position:relative;display:flex;justify-content:flex-end;align-items:center;--map-height:clamp(580px,65vh,710px);height:var(--map-height);padding:0 32px;overflow:hidden;border-radius:9px;background:#e7e9e3}
 .map-side,#coffee-map{position:absolute;inset:0}
 .map-side{z-index:-1}
 #coffee-map{z-index:0;background:#e7e9e3 url(/paper.svg);font-family:var(--font-body)}
@@ -64,7 +64,7 @@
  .trail #notes summary{font-weight:500}
  .trail .bean-body p{color:var(--ink);font-size:1.13rem;line-height:28px}
 @media(max-width:850px){
-.spread{display:block;padding:0;overflow:visible;min-height:0;background:none}
+.spread{display:block;padding:0;overflow:visible;height:auto;background:none}
 .map-side{position:relative;height:clamp(365px,52vh,515px);border-radius:7px;overflow:hidden;z-index:0}
 #notes{width:95%;max-width:550px;margin:18px auto 0}
 #notes article{padding:22px 24px}
@@ -166,3 +166,13 @@ body:has(#bean-sheet[open]){overflow:hidden}
 #notes summary[aria-disabled]{cursor:default}
 #notes summary[aria-disabled] i{display:none}
 @media(max-width:460px){#coffee-map.world .pin{width:29px!important;height:29px!important;margin:-14.5px!important}}
+
+@media(min-width:851px){
+ #notes article{box-sizing:border-box;display:flex;flex-direction:column;max-height:calc(var(--map-height) * .9)}
+ #notes article > :not(.bean-list){flex-shrink:0}
+ .bean-list{overflow-y:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#73958a88 transparent;scrollbar-gutter:stable;overflow-anchor:none;padding-right:6px}
+ #notes summary:focus-visible{outline-offset:-2px}
+ #notes .identity{padding-block:17px 12px}
+ #notes .drink-note{margin-top:.7rem}
+ #notes .bean-head{margin-top:12px}
+}

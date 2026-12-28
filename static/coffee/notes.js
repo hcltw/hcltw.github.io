@@ -75,11 +75,29 @@ function reflect(){
   else b.removeAttribute('aria-current')
  }
 }
-function select(card,move=false){
+function revealBean(item){
+ if(compact()||!item.open)return
+ const list=item.parentElement
+ const top=item.getBoundingClientRect().top-list.getBoundingClientRect().top
+ if(top<0||top+item.offsetHeight>list.clientHeight)list.scrollTop+=top
+}
+notes.addEventListener('coffee:select',event=>{
+ const item=event.target
+ select(item.closest('article'),true,item)
+ item.querySelector('summary').focus({preventScroll:true})
+ ;(compact()?item:notes).scrollIntoView({block:'nearest',behavior:'smooth'})
+})
+function select(card,move=false,bean=null){
  const opening=notes.hidden
  notes.hidden=false
  active=card
  cards.forEach(c=>c.hidden=c!==active)
+ const list=card.querySelector('.bean-list')
+ if(list){
+  list.querySelectorAll('details').forEach(item=>item.open=item===bean&&!item.querySelector('[aria-disabled]'))
+  list.scrollTop=0
+  if(bean)revealBean(bean)
+ }
  reflect()
  if(!map)return
  if(area!==card.dataset.area||move){setArea(card.dataset.area,true);return}
@@ -159,6 +177,14 @@ function dismiss(){
 $('.close-note').onclick=dismiss
 document.addEventListener('keydown',e=>{if(e.key!=='Escape'||$('#bean-sheet').open)return; if(!places.hidden){menu(false);trigger.focus()}else dismiss()})
 for(const item of many('#notes details')){
+ item.addEventListener('toggle',()=>{
+  if(!item.open||!item.getClientRects().length)return
+  // Also support browsers without native details grouping.
+  for(const other of item.parentElement.querySelectorAll('details[open]')){
+   if(other!==item)other.open=false
+  }
+  revealBean(item)
+ })
  if(!item.querySelector('.bean-body').textContent.trim()){
   item.open=false
   const summary=item.querySelector('summary')

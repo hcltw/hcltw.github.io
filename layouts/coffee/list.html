@@ -37,11 +37,13 @@
 {{ with .comment }}<p class="drink-note">{{ . }}</p>{{ end }}
 {{ with .beans }}
 <div class="bean-head"><span>Beans</span><span>{{ printf "%02d" (len .) }}</span></div>
-{{ range $j,$b := . }}
-<details data-roast="{{ .roast }}" data-origin="{{ .origin }}" data-process="{{ .process }}" {{ if not $j }}open{{ end }}><summary><span class="bean-icon" aria-hidden="true"></span><span>{{ if .region }}{{ .region }}{{else}}{{ .origin }}{{end}}</span><i aria-hidden="true"></i></summary>
+<div class="bean-list">
+{{ range . }}
+<details data-roast="{{ .roast }}" data-origin="{{ .origin }}" data-process="{{ .process }}" name="beans-{{ $s.id }}"><summary><span class="bean-icon" aria-hidden="true"></span><span>{{ if .region }}{{ .region }}{{else}}{{ .origin }}{{end}}</span><i aria-hidden="true"></i></summary>
 <div class="bean-body">{{ $facts := slice }}{{ if .region }}{{ $facts = $facts | append .origin }}{{ end }}{{ with .roast }}{{ $facts = $facts | append . }}{{ end }}{{ with .process }}{{ $facts = $facts | append . }}{{ end }}{{ with $facts }}<div class="facts">{{ delimit . " · " }}</div>{{ end }}
 {{ with .notes }}<p>{{ . }}</p>{{end}}</div></details>
 {{ end }}
+</div>
 
 {{ end }}
 </article>{{end}}

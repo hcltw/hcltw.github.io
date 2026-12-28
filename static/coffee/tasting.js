@@ -39,9 +39,7 @@ function openList(label,matches,kind){
   add(row,'span','go','→').setAttribute('aria-hidden','true')
   row.onclick=()=>{
    sheet.close()
-   shop.querySelectorAll('details').forEach(d=>d.open=d===bean&&!d.querySelector('[aria-disabled]'))
-   document.querySelector('#places [data-store="'+shop.dataset.id+'"]').click()
-   bean.querySelector('summary').focus({preventScroll:true})
+   bean.dispatchEvent(new CustomEvent('coffee:select',{bubbles:true}))
   }
  }
  sheet.showModal()
