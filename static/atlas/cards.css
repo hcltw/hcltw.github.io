@@ -53,6 +53,8 @@ body:has(#viewer[open]){overflow:hidden}
 
 #atlas:not(.ready){background:#d5e5e7 url(fallback.svg) center / contain no-repeat}
 @media(max-width:610px){#atlas .leaflet-top.leaflet-left{display:flex;align-items:flex-start}#atlas .leaflet-control-zoom{display:flex}#atlas .leaflet-control-zoom-in{border-bottom:0;border-right:1px solid #ccc}}
-
-
-.photo-rights{margin:1.5rem 0 0;text-align:center}
+.pc :is(#wall a, #wall img, .peek-photo, .peek-photo img, #stage img){
+  -webkit-touch-callout:none;
+  -webkit-user-drag:none;
+  user-select:none;
+}

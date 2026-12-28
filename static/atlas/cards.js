@@ -1,6 +1,14 @@
 (()=>{
 const $=s=>document.querySelector(s), all=[...document.querySelectorAll('#wall a')], country=$('#country'), year=$('#year'), viewer=$('#viewer'), stage=$('#stage'), image=$('#stage img')
 let list=all,slides=all,index=0,map,layer
+// Limit the browser's image menu and drag gesture to the photo surfaces.
+const collection = $('.pc')
+function preventPhotoAction(event) {
+ if(event.target.closest('#wall a, .peek-photo, #stage img')) event.preventDefault()
+}
+for(const type of ['contextmenu','dragstart']){
+ collection.addEventListener(type,preventPhotoAction,true)
+}
 for(const el of [country,year]){
  const items=[...new Set(all.map(a=>a.dataset[el.id]))].sort()
  if(el===year)items.reverse()
