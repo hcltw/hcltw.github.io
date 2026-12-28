@@ -15,7 +15,7 @@
         "origin": "Ethiopia",
         "region": "Yirgacheffe",
         "roast": "Nordic roast",
-        "process": "",
+        "process": "Washed",
         "notes": "White Floral, Gardenia, and a bit of citrus"
       },
       {
@@ -149,7 +149,7 @@
         "origin": "Brazil",
         "region": "",
         "roast": "Medium-dark",
-        "process": "",
+        "process": "Washed",
         "notes": "Sweet like cakes, but not greasy at all"
       }
     ]
@@ -170,7 +170,7 @@
         "origin": "Ethiopia",
         "region": "Sidamo",
         "roast": "Light",
-        "process": "",
+        "process": "Washed",
         "notes": "Blueberry"
       },
       {
@@ -178,7 +178,7 @@
         "origin": "Colombia",
         "region": "",
         "roast": "",
-        "process": "",
+        "process": "Washed",
         "notes": ""
       },
       {
@@ -194,7 +194,7 @@
         "origin": "Peru",
         "region": "",
         "roast": "Medium-dark",
-        "process": "",
+        "process": "Washed",
         "notes": "Herbal tea"
       },
       {
@@ -202,7 +202,7 @@
         "origin": "El Salvador",
         "region": "",
         "roast": "Light",
-        "process": "",
+        "process": "Washed",
         "notes": "A touch of cane sugar sweetness"
       }
     ]
@@ -328,7 +328,7 @@
         "origin": "Kenya",
         "region": "",
         "roast": "",
-        "process": "",
+        "process": "Washed",
         "notes": "Strong cane sugar-like sweetness"
       }
     ]
