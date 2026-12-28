@@ -39,7 +39,7 @@ function openList(label,matches,kind){
   add(row,'span','go','→').setAttribute('aria-hidden','true')
   row.onclick=()=>{
    sheet.close()
-   shop.querySelectorAll('details').forEach(d=>d.open=d===bean)
+   shop.querySelectorAll('details').forEach(d=>d.open=d===bean&&!d.querySelector('[aria-disabled]'))
    document.querySelector('#places [data-store="'+shop.dataset.id+'"]').click()
    bean.querySelector('summary').focus({preventScroll:true})
   }
@@ -151,12 +151,13 @@ for(const k of ['origin','process']){
 }
 const roastData=levels.map(([name,color],index)=>({name,color,index,light:index<2,items:beans.filter(b=>roastKey(b)===name.toLowerCase())}))
 const unknown=beans.filter(b=>!roastData.some(d=>d.items.includes(b)))
-if(unknown.length)roastData.push({name:'Other',items:unknown,color:'#707e79'})
+if(unknown.length)roastData.push({name:'Unknown',items:unknown,color:'#707e79'})
 ring('roasts','Roast|levels',roastData,'Roast level')
 // Group explicit descriptors only. Each matching bag counts once per descriptor.
 const groups=[
- ['Fruity','#a14c30',[['Orange','#efb17a',/orange/i],['Citrus','#efcf89',/citrus/i]]],
- ['Sweet','#785039',[['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i]]],
+ ['Fruity','#a14c30',[['Orange','#efb17a',/orange/i],['Citrus','#efcf89',/citrus/i],['Blueberry','#c4bfda',/blueberry/i]]],
+ ['Sweet','#785039',[['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i],['Cake','#ecceaa',/cake/i],['Cane sugar','#e5b798',/cane sugar/i]]],
+ ['Herbal','#647446',[['Herbal tea','#c5d29c',/herbal tea/i]]],
  ['Floral','#39645c',[['White floral','#b8d4c4',/white floral/i]]]
 ].map(([title,color,list])=>({title,color,items:list.map(([label,fill,re])=>({label,fill,matches:beans.filter(b=>re.test(b.querySelector('p')?.textContent||''))})).filter(i=>i.matches.length)})).filter(g=>g.items.length)
 const wheel=$('.wheel'),caption=$('.charts figcaption')
@@ -164,6 +165,7 @@ const weight=g=>g.items.reduce((n,i)=>n+i.matches.length,0)
 const total=groups.reduce((n,g)=>n+weight(g),0)
 if(!total){wheel.parentElement.hidden=true;return}
 const hint='Select a flavor to explore the beans.'
+wheel.classList.add('flavors')
 caption.textContent=hint
 function svg(tag,parent,attrs,text){
  const el=document.createElementNS('http://www.w3.org/2000/svg',tag)

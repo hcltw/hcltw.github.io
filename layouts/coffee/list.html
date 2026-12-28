@@ -25,7 +25,7 @@
 <aside hidden id="notes" aria-label="Roaster notes">
 <button class="close-note" aria-label="Close notes" type="button">&times;</button>
 {{ range $i,$s := hugo.Data.coffee }}
-<article data-country="{{ .country }}" data-city="{{ .city }}" data-id="{{ .id }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-area="{{ if eq .country "Japan" }}kyoto{{else}}xindian{{end}}" {{ if $i }}hidden{{end}}>
+<article data-country="{{ .country }}" data-city="{{ .city }}" data-id="{{ .id }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-area="{{ .city | lower | replaceRE " " "" }}" {{ if $i }}hidden{{end}}>
 <div class="trim" aria-hidden="true"></div>
 <div class="folio"><span>Coffee notes</span><span>No. {{ substr .id 1 }}</span></div>
 <div class="identity">
@@ -33,12 +33,13 @@
 <h2>{{ .name }}</h2>{{ with .local }}<div class="local" lang="zh-Hant">{{ . }}</div>{{end}}
 <div class="town">{{ .city }}, {{ .country }}</div>
 </div>
-<div class="visit"><span aria-label="Rating {{ .rating }}"><span aria-hidden="true">★</span> {{ .rating }}</span><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
+<div class="visit"><span>Worth visiting <span aria-hidden="true">★</span> {{ printf "%.1f" (float .rating) }}</span><a href="{{ .url }}" target="_blank" rel="noopener noreferrer">Google Maps ↗</a></div>
+{{ with .comment }}<p class="drink-note">{{ . }}</p>{{ end }}
 {{ with .beans }}
 <div class="bean-head"><span>Beans</span><span>{{ printf "%02d" (len .) }}</span></div>
 {{ range $j,$b := . }}
 <details data-roast="{{ .roast }}" data-origin="{{ .origin }}" data-process="{{ .process }}" {{ if not $j }}open{{ end }}><summary><span class="bean-icon" aria-hidden="true"></span><span>{{ if .region }}{{ .region }}{{else}}{{ .origin }}{{end}}</span><i aria-hidden="true"></i></summary>
-<div class="bean-body"><div class="facts">{{ if .region }}{{ .origin }} · {{end}}{{ .roast }}{{ with .process }} · {{ . }}{{ end }}</div>
+<div class="bean-body">{{ $facts := slice }}{{ if .region }}{{ $facts = $facts | append .origin }}{{ end }}{{ with .roast }}{{ $facts = $facts | append . }}{{ end }}{{ with .process }}{{ $facts = $facts | append . }}{{ end }}{{ with $facts }}<div class="facts">{{ delimit . " · " }}</div>{{ end }}
 {{ with .notes }}<p>{{ . }}</p>{{end}}</div></details>
 {{ end }}
 

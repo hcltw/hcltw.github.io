@@ -150,3 +150,19 @@ body:has(#bean-sheet[open]){overflow:hidden}
 @media(max-width:900px){.charts .key{column-gap:.7rem}.charts .key-item{gap:.3rem;font-size:.95rem}}
 @media(max-width:740px){.charts{grid-template-columns:100%;gap:2rem}.charts figure+figure{border-top:1px dashed var(--line);padding-top:1.6rem}}
 @media(max-width:370px){.charts .key{grid-template-columns:1fr}}
+
+#notes .drink-note{margin:1rem 0 .3rem;font:italic 1.07rem/1.55 var(--serif);color:var(--ink)}
+.visit{flex-wrap:wrap;gap:.4rem .75rem}
+.visit>span span{margin-left:.25rem}
+#coffee-map .city-list{display:grid;gap:4px;min-width:148px;padding:4px 3px}
+#coffee-map .city-list button{display:flex;justify-content:space-between;gap:1rem;text-align:left;padding:.38rem .25rem;font:1rem var(--font-body);color:var(--ink);border-bottom:1px dashed var(--line)}
+#coffee-map .city-list button:hover{color:var(--rust)}
+#coffee-map .city-list strong{font:600 1.15rem var(--serif);color:var(--ink)}
+#coffee-map .leaflet-popup-content-wrapper{background:var(--sheet) url(/paper.svg);border-radius:5px}
+#coffee-map .shop{max-width:210px;white-space:normal;width:max-content;text-align:center;line-height:1.16}
+@media(max-width:600px){#coffee-map .shop{max-width:155px}}
+.wheel.flavors text:not(.hub){font-size:15.8px}
+
+#notes summary[aria-disabled]{cursor:default}
+#notes summary[aria-disabled] i{display:none}
+@media(max-width:460px){#coffee-map.world .pin{width:29px!important;height:29px!important;margin:-14.5px!important}}

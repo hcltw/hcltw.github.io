@@ -1,14 +1,14 @@
 [
   {
     "id": "R001",
-    "name": "Coffee blablabla",
-    "local": "大坪林店",
+    "name": "Coffee blablabla – Dapinglin",
     "city": "New Taipei City",
     "country": "Taiwan",
     "lat": 24.9830784,
     "lon": 121.5410747,
     "rating": 4.5,
     "url": "https://maps.app.goo.gl/B2khmmve4P7iKwJ57",
+    "comment": "Best daily dose choice",
     "beans": [
       {
         "id": "B002",
@@ -16,7 +16,7 @@
         "region": "Yirgacheffe",
         "roast": "Nordic roast",
         "process": "",
-        "notes": "White Floral, Fardenia, and a bit of citrus"
+        "notes": "White Floral, Gardenia, and a bit of citrus"
       },
       {
         "id": "B003",
@@ -31,37 +31,37 @@
   {
     "id": "R002",
     "name": "DrinkEat Coffee Roasters",
-    "local": "君飲咖啡",
     "city": "New Taipei City",
     "country": "Taiwan",
     "lat": 24.98097,
     "lon": 121.5375387,
     "rating": 4.2,
     "url": "https://maps.app.goo.gl/kbK8fafSk6HdMM127",
+    "comment": "Great coffee, and I love the desserts the owner makes, too.",
     "beans": []
   },
   {
     "id": "R003",
     "name": "DrinkHolic",
-    "local": "嗜飲者咖啡廳",
     "city": "New Taipei City",
     "country": "Taiwan",
     "lat": 24.978645,
     "lon": 121.5412474,
     "rating": 4.1,
     "url": "https://maps.app.goo.gl/chn7NUjcoMcAHy9eA",
+    "comment": "They really know their coffee. Sit down for a cup and you get the whole ritual.",
     "beans": []
   },
   {
     "id": "R004",
     "name": "COYOTE Roastery",
-    "local": "",
     "city": "Kyoto",
     "country": "Japan",
     "lat": 35.0301907,
     "lon": 135.7739632,
     "rating": 4.8,
     "url": "https://maps.app.goo.gl/xUQhTuXHsviF3MT28",
+    "comment": "Very chill region",
     "beans": [
       {
         "id": "B001",
@@ -76,13 +76,159 @@
   {
     "id": "R005",
     "name": "Kurasu Kyoto Stand",
-    "local": "",
     "city": "Kyoto",
     "country": "Japan",
     "lat": 34.9863776,
     "lon": 135.7538511,
     "rating": 4.2,
     "url": "https://maps.app.goo.gl/i86KBS7MFMrbDeJa6",
+    "comment": "A bit pricey, but the coffee’s really good.",
+    "beans": []
+  },
+  {
+    "id": "R006",
+    "name": "The CURVE Coffee Roasting Co.",
+    "city": "Taichung",
+    "country": "Taiwan",
+    "lat": 24.165516,
+    "lon": 120.634878,
+    "rating": 4.4,
+    "url": "https://maps.app.goo.gl/93M41EeythFtnC4g7",
+    "comment": "Love the warehouse vibe. You can try a bunch of coffees, and there are loads of beans to choose from.",
+    "beans": []
+  },
+  {
+    "id": "R007",
+    "name": "Xiang Dian Coffee",
+    "city": "Taichung",
+    "country": "Taiwan",
+    "lat": 24.152891,
+    "lon": 120.6656858,
+    "rating": 4.4,
+    "url": "https://maps.app.goo.gl/4gXgkShGr3SQuAeM8",
+    "comment": "A low-key little spot with seriously good coffee. There are outlets if you’re staying a while.",
+    "beans": []
+  },
+  {
+    "id": "R008",
+    "name": "Coffee Stopover",
+    "city": "Taichung",
+    "country": "Taiwan",
+    "lat": 24.1479617,
+    "lon": 120.6680133,
+    "rating": 4,
+    "url": "https://maps.app.goo.gl/cAyKoXGN4C9x9vPw9",
+    "comment": "It’s famous, but the coffee’s not really my thing.",
+    "beans": []
+  },
+  {
+    "id": "R009",
+    "name": "Restart Coffee Roasters",
+    "city": "Kaohsiung",
+    "country": "Taiwan",
+    "lat": 22.6300341,
+    "lon": 120.2998882,
+    "rating": 3.8,
+    "url": "https://maps.app.goo.gl/T9NeHzgNFLeooPv46",
+    "comment": "Gorgeous space. The coffee was just okay.",
+    "beans": []
+  },
+  {
+    "id": "R010",
+    "name": "Toby's Estate Coffee Roasters",
+    "city": "Sydney",
+    "country": "Australia",
+    "lat": -33.8858584,
+    "lon": 151.1944136,
+    "rating": 4.9,
+    "url": "https://maps.app.goo.gl/T7HAEDLuWp7xJw5c9",
+    "comment": "So good! You might have to wait in line, though.",
+    "beans": [
+      {
+        "id": "B004",
+        "origin": "Brazil",
+        "region": "",
+        "roast": "Medium-dark",
+        "process": "",
+        "notes": "Sweet like cakes, but not greasy at all"
+      }
+    ]
+  },
+  {
+    "id": "R011",
+    "name": "Alana's Coffee Roasters",
+    "city": "Los Angeles",
+    "country": "USA",
+    "lat": 34.0033127,
+    "lon": -118.4349687,
+    "rating": 4.9,
+    "url": "https://maps.app.goo.gl/8v9XRENC4M2HSFrk6",
+    "comment": "Love the hippie vibe. The staff are super friendly, and the beans are great for the price.",
+    "beans": [
+      {
+        "id": "B005",
+        "origin": "Ethiopia",
+        "region": "Sidamo",
+        "roast": "Light",
+        "process": "",
+        "notes": "Blueberry"
+      },
+      {
+        "id": "B006",
+        "origin": "Colombia",
+        "region": "",
+        "roast": "",
+        "process": "",
+        "notes": ""
+      },
+      {
+        "id": "B007",
+        "origin": "Ethiopia",
+        "region": "Ardi",
+        "roast": "Light",
+        "process": "Natural",
+        "notes": "Blueberry"
+      },
+      {
+        "id": "B008",
+        "origin": "Peru",
+        "region": "",
+        "roast": "Medium-dark",
+        "process": "",
+        "notes": "Herbal tea"
+      },
+      {
+        "id": "B009",
+        "origin": "El Salvador",
+        "region": "",
+        "roast": "Light",
+        "process": "",
+        "notes": "A touch of cane sugar sweetness"
+      }
+    ]
+  },
+  {
+    "id": "R012",
+    "name": "Regent Coffee Roasters and Brew Bar",
+    "city": "Glendale",
+    "country": "USA",
+    "lat": 34.1497692,
+    "lon": -118.2552571,
+    "rating": 4.2,
+    "url": "https://maps.app.goo.gl/2R2H5H8FdiG1aXBE7",
+    "comment": "The oak barrel–fermented beans smell amazing. They’re great for cold brew.",
+    "beans": []
+  },
+  {
+    "id": "R013",
+    "name": "Pulp Coffee Roasters",
+    "city": "San Antonio",
+    "country": "USA",
+    "lat": 29.4266499,
+    "lon": -98.4795396,
+    "rating": 4.1,
+    "url": "https://maps.app.goo.gl/CsLpM9trNRoG4GHs7",
+    "comment": "Loved it at the café, but I couldn’t quite get it to taste the same at home.",
     "beans": []
   }
 ]
