@@ -1,6 +1,6 @@
 {{ define "main" }}
 <link rel="stylesheet" href="/atlas/leaflet.css">
-<link rel="stylesheet" href="/coffee/notes.css">
+<link rel="stylesheet" href="/coffee/notes.css?v=arc">
 <section class="trail">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <defs>
@@ -39,8 +39,10 @@
 <div class="bean-head"><span>Beans</span><span>{{ printf "%02d" (len .) }}</span></div>
 <div class="bean-list">
 {{ range . }}
-<details data-roast="{{ .roast }}" data-origin="{{ .origin }}" data-process="{{ .process }}" name="beans-{{ $s.id }}"><summary><span class="bean-icon" aria-hidden="true"></span><span>{{ if .region }}{{ .region }}{{else}}{{ .origin }}{{end}}</span><i aria-hidden="true"></i></summary>
-<div class="bean-body">{{ $facts := slice }}{{ if .region }}{{ $facts = $facts | append .origin }}{{ end }}{{ with .roast }}{{ $facts = $facts | append . }}{{ end }}{{ with .process }}{{ $facts = $facts | append . }}{{ end }}{{ with $facts }}<div class="facts">{{ delimit . " · " }}</div>{{ end }}
+{{ $process := .process }}
+{{ if in (slice "" "na" "unknown") (lower (default "" $process)) }}{{ $process = "Washed" }}{{ end }}
+<details data-roast="{{ .roast }}" data-origin="{{ .origin }}" data-process="{{ $process }}" name="beans-{{ $s.id }}"><summary><span class="bean-icon" aria-hidden="true"></span><span>{{ if .region }}{{ .region }}{{else}}{{ .origin }}{{end}}</span><i aria-hidden="true"></i></summary>
+<div class="bean-body">{{ $facts := slice }}{{ if .region }}{{ $facts = $facts | append .origin }}{{ end }}{{ with .roast }}{{ $facts = $facts | append . }}{{ end }}{{ $facts = $facts | append $process }}{{ with $facts }}<div class="facts">{{ delimit . " · " }}</div>{{ end }}
 {{ with .notes }}<p>{{ . }}</p>{{end}}</div></details>
 {{ end }}
 </div>
@@ -67,5 +69,5 @@
 <div id="bean-count"></div><h3 id="bean-title"></h3><div id="bean-rows"></div></div>
 </dialog></section>
 </section>
-<script defer src="/atlas/leaflet.js"></script><script defer src="/atlas/world.js"></script><script defer src="/coffee/notes.js?v=28c"></script><script defer src="/coffee/flags.js"></script><script defer src="/coffee/tasting.js"></script>
+<script defer src="/atlas/leaflet.js"></script><script defer src="/atlas/world.js"></script><script defer src="/coffee/notes.js?v=height1"></script><script defer src="/coffee/flags.js"></script><script defer src="/coffee/tasting.js?v=flags"></script>
 {{end}}

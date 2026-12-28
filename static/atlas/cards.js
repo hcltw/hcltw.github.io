@@ -51,9 +51,12 @@ let touch
 stage.ontouchstart=e=>touch=e.touches[0]
 stage.ontouchend=e=>{const t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(!stage.className&&Math.abs(dx)>55&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY))show(index+(dx<0?1:-1))}
 if(!window.L||!window.coasts)return
+// Use the copy of each longitude nearest Taiwan, including the UK west of Asia.
+const homeCenter=L.latLng(23.7,121)
+const homeLongitude=lon=>lon+360*Math.round((homeCenter.lng-lon)/360)
 function point(a){
  const d=a.dataset
- return L.latLng(+d.lat,+d.lon<0?360+(+d.lon):+d.lon)
+ return L.latLng(+d.lat,homeLongitude(+d.lon))
 }
 let focus='',outline,focusZoom=0
 function clearFocus(){
@@ -65,7 +68,11 @@ function focusCountry(name){
  clearFocus()
  map.closePopup()
  focus=name
- const coordinates=window.regions[name].map(i=>window.coasts[i])
+ const coordinates=window.regions[name].map(i=>{
+  const polygon=window.coasts[i],lon=polygon[0][0][0]
+  const shift=homeLongitude(lon)-lon
+  return shift?polygon.map(ring=>ring.map(([x,y])=>[x+shift,y])):polygon
+ })
  outline=L.geoJSON({type:'MultiPolygon',coordinates},{interactive:false,
    style:{color:'#52786b',weight:1.2,fillColor:'#a6c6b4',fillOpacity:.34}}).addTo(map)
  const bounds=outline.getBounds()
@@ -79,7 +86,18 @@ function reset(){
  clearFocus()
  if(country.value && window.regions[country.value])return focusCountry(country.value)
  const points=(list.length?list:all).map(point)
- map.fitBounds(points,{padding:[39,36],maxZoom:2.4,animate:false})
+ if(country.value||year.value){
+  map.fitBounds(points,{padding:[39,36],maxZoom:2.4,animate:false})
+ }else{
+  const center=map.project(homeCenter,0),size=map.getSize()
+  const photos=points.map(p=>map.project(p,0))
+  const dx=Math.max(...photos.map(p=>Math.abs(p.x-center.x)))
+  const dy=Math.max(...photos.map(p=>Math.abs(p.y-center.y)))
+  const north=center.y-map.project(worldBounds.getNorthEast(),0).y
+  const scale=Math.min((size.x/2-35)/dx,(size.y/2-36)/dy)
+  const zoom=Math.max(map.getScaleZoom(size.y/(2*north),0),Math.min(2.4,map.getScaleZoom(scale,0)))
+  map.setView(homeCenter,zoom,{animate:false})
+ }
  if(layer)pins()
 }
 function pins(){
@@ -153,16 +171,25 @@ function pins(){
  })
  }
 }
+const worldBounds=L.latLngBounds([[-84,-180],[84,422]])
+function limitWorldZoom(){
+ const height=map.project(worldBounds.getSouthWest(),0).y-map.project(worldBounds.getNorthEast(),0).y
+ map.setMinZoom(map.getScaleZoom(map.getSize().y/height,0))
+}
 try{
-map=L.map('atlas',{preferCanvas:false,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:38,wheelDebounceTime:30,attributionControl:false,minZoom:0,maxZoom:12,maxBounds:[[-84,-50],[84,480]]})
+map=L.map('atlas',{preferCanvas:false,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:38,wheelDebounceTime:30,attributionControl:false,maxZoom:12,maxBounds:worldBounds,maxBoundsViscosity:1,bounceAtZoomLimits:false})
+limitWorldZoom()
 reset()
 L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('Natural Earth').addTo(map)
 const home=L.control({position:'topleft'})
 home.onAdd=()=>{const box=L.DomUtil.create('div','leaflet-bar');const b=L.DomUtil.create('a','',box);b.href='#';b.title='Reset map';b.textContent='⌂';L.DomEvent.disableClickPropagation(box);b.onclick=e=>{e.preventDefault();map.closePopup();reset()};return box}
 home.addTo(map)
-L.geoJSON({type:'MultiPolygon',coordinates:window.coasts},{interactive:false,style:{fillColor:'#eff0e6',fillOpacity:1,color:'#a7bab0',weight:.75,smoothFactor:.45}}).addTo(map)
+// Extend the Pacific-centered basemap westward on wide screens.
+const west=window.coasts.filter(p=>p[0][0][0]>=180&&p[0][0][0]<325)
+ .map(p=>p.map(ring=>ring.map(([x,y])=>[x-360,y])))
+L.geoJSON({type:'MultiPolygon',coordinates:window.coasts.concat(west)},{interactive:false,style:{fillColor:'#eff0e6',fillOpacity:1,color:'#a7bab0',weight:.75,smoothFactor:.45}}).addTo(map)
 L.marker([15,184],{interactive:false,keyboard:false,icon:L.divIcon({className:'sea',html:'Pacific Ocean',iconSize:[200,26]})}).addTo(map)
-layer=L.layerGroup().addTo(map);map.on('zoomend',pins);map.on('resize',()=>focus?focusCountry(focus):reset());pins()
+layer=L.layerGroup().addTo(map);map.on('zoomend',pins);map.on('resize',()=>{limitWorldZoom();focus?focusCountry(focus):reset()});pins()
  new ResizeObserver(()=>map.invalidateSize()).observe($('#atlas'))
  $('#atlas').classList.add('ready')
 }catch(e){console.warn(e);map?.remove();map=null}

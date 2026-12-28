@@ -56,6 +56,23 @@ function processArt(art,name){
    svg('circle',g,{cx,cy,r:11,fill:'#c56147',stroke:'#863c31'})
    svg('path',g,{d:'M'+(cx-6)+' '+cy+'q1-5 5-6',stroke:'#f1be96'})
   }
+ }else if(name==='Washed'){
+  svg('path',g,{d:'M50 7C45 19 27 35 27 48A23 23 0 0 0 73 48C73 35 55 19 50 7Z',fill:'#8cc6d9',stroke:'#306987'})
+  svg('path',g,{d:'M35 46Q35 40 42 32',stroke:'white','stroke-width':4})
+  svg('path',g,{d:'M22 61Q1 69 29 76Q50 82 71 76Q99 69 78 61M21 69L28 71M72 71L79 69',stroke:'#397e9c'})
+ }else if(name==='Infused'){
+  svg('path',g,{d:'M30 19V25Q21 30 21 38V67Q21 78 32 78H68Q79 78 79 67V38Q79 30 70 25V19Z',fill:'#edf4ee'})
+  svg('path',g,{d:'M24 42Q37 36 50 42T76 42V67Q76 75 68 75H32Q24 75 24 67Z',fill:'#edbd75',stroke:'none'})
+  svg('rect',g,{x:26,y:10,width:48,height:11,rx:4,fill:'#a7bf98'})
+  svg('path',g,{d:'M34 14V17M42 14V17M50 14V17M58 14V17M66 14V17M28 34L32 30'})
+  for(const [x,y,a] of [[40,61,33],[62,57,-28]]){
+   const bean=svg('g',g,{transform:'translate('+x+' '+y+') rotate('+a+')',stroke:'#673e2c'})
+   svg('ellipse',bean,{rx:7,ry:10,fill:'#ac6745'})
+   svg('path',bean,{d:'M0 -9C5 -2 -5 2 0 9',stroke:'#f9daac'})
+  }
+  svg('circle',g,{cx:54,cy:38,r:8,fill:'#c56147',stroke:'#863c31'})
+  svg('path',g,{d:'M54 30Q58 21 69 27Q65 35 54 30Z',fill:'#a7bf98'})
+  svg('path',g,{d:'M49 38Q49 35 52 34',stroke:'#f9daac'})
  }else{
   svg('circle',g,{cx:50,cy:44,r:30,stroke:'#82958c','stroke-dasharray':'3 5'})
   svg('text',g,{x:50,y:56,'text-anchor':'middle',fill:'#607970',stroke:'none','font-size':36,'font-family':'serif'},name==='Unknown'?'?':name[0])
@@ -79,41 +96,51 @@ const levels=[
 ]
 const roastKey=b=>values(b,'roast').toLowerCase().replace(/ roast$/,'').replace(/[ _]/g,'-')
 const palette=['#39645c','#ad513b','#b48a49','#616b89','#845367','#63817c','#707a74']
-// Paint the active outline above every slice without changing keyboard order.
-function highlight(target,chart,path){
- function show(){
-  let outline=chart.querySelector('.slice-outline')
-  if(!outline)outline=svg('path',chart,{class:'slice-outline','aria-hidden':true})
-  outline.setAttribute('d',path)
+// Flag-inspired hues stay with each country when its share changes.
+const flagColors={
+ Ethiopia:'#16814a','El Salvador':'#2454af',Brazil:'#f4c632',Colombia:'#173970',
+ Indonesia:'#d9302c',Kenya:'#005436',Peru:'#ac1039',Guatemala:'#6eb3db',
+ Honduras:'#259ac3','Costa Rica':'#b92443',Panama:'#14498e',Rwanda:'#39a2d1',
+ Burundi:'#ca3347',Tanzania:'#128741',Uganda:'#efbd2e',India:'#ec903f',
+ Taiwan:'#283e92',Vietnam:'#ce302c',Mexico:'#00704f',Nicaragua:'#2765b6'
+}
+const originLimit=10
+// Expand only the free edge, keeping labels and neighboring slices in place.
+function highlight(target,path){
+ function update(event){
+  const active=event.type==='pointerenter'||(event.type!=='pointerleave'&&target.matches(':hover'))||target.matches(':focus-visible')
+  path.setAttribute('d',active?path.dataset.expanded:path.dataset.rest)
+  path.classList.toggle('highlighted',active)
  }
- function hide(){
-  const outline=chart.querySelector('.slice-outline')
-  if(outline?.getAttribute('d')===path)outline.remove()
- }
- target.addEventListener('pointerenter',show)
- target.addEventListener('pointerleave',hide)
- target.addEventListener('focus',show)
- target.addEventListener('blur',hide)
+ target.addEventListener('pointerenter',update)
+ target.addEventListener('pointerleave',update)
+ target.addEventListener('focus',update)
+ target.addEventListener('blur',update)
+}
+function polar(r,a){return [r*Math.sin(a),-r*Math.cos(a)]}
+function sector(group,fill,a,b,inner,outer){
+ const large=b-a>Math.PI?1:0
+ const shape=(i,o)=>'M'+polar(i,a)+'L'+polar(o,a)+'A'+[o,o,0,large,1,...polar(o,b)]+'L'+polar(i,b)+'A'+[i,i,0,large,0,...polar(i,a)]+'Z'
+ const rest=shape(inner,outer)
+ const expanded=outer===194?shape(inner,outer+8):shape(inner-6,outer)
+ const path=svg('path',group,{fill,d:rest,'data-rest':rest,'data-expanded':expanded})
+ highlight(group,path)
+ return path
 }
 function ring(id,title,data,kind){
  const chart=$('#'+id+'-wheel'),key=$('#'+id)
  const nonempty=data.filter(d=>d.items.length)
- const slices=id!=='origins'||nonempty.length<=6?nonempty:nonempty.slice(0,5).concat({name:'Other origins',items:nonempty.slice(5).flatMap(d=>d.items),color:palette[6]})
+ const slices=id!=='origins'||nonempty.length<=originLimit?nonempty:nonempty.slice(0,originLimit-1).concat({name:'Other origins',items:nonempty.slice(originLimit-1).flatMap(d=>d.items),color:'#85508f'})
  const center=title.split('|')
  svg('circle',chart,{r:91,stroke:'#93a89c',fill:'none','stroke-dasharray':'3 5'})
  center.forEach((word,i)=>svg('text',chart,{x:0,y:8+(i-(center.length-1)/2)*29,class:'ring-title'},word))
  let current=0
- const point=(r,t)=>[r*Math.sin(t),-r*Math.cos(t)]
  for(const d of slices){
   const pct=d.items.length/beans.length,a=current,b=Math.min(a+pct*Math.PI*2,Math.PI*2-.00001)
   current=b
-  const large=pct>.5?1:0
   const g=svg('g',chart,{role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':d.name+', '+bags(d.items.length)})
-  const path='M'+point(101,a)+'L'+point(194,a)+'A'+[194,194,0,large,1,...point(194,b)]+'L'+point(101,b)+'A'+[101,101,0,large,0,...point(101,a)]+'Z'
-  svg('path',g,{d:path,fill:d.color})
-  d.path=path
-  highlight(g,chart,path)
-  const [x,y]=point(147,(a+b)/2)
+  d.path=sector(g,d.color,a,b,101,194)
+  const [x,y]=polar(147,(a+b)/2)
   if(pct>=.085)svg('text',g,{x,y:y+7,class:'share'+(d.light?' dark':'')},Math.round(pct*100)+'%')
   g.onclick=()=>openList(d.name,d.items,kind)
   g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}}
@@ -135,12 +162,12 @@ function ring(id,title,data,kind){
    if(d.items.length){
     item.setAttribute('aria-label',d.name+', '+bags(d.items.length))
     item.setAttribute('aria-haspopup','dialog')
-    highlight(item,chart,d.path||slices.at(-1).path)
+    highlight(item,d.path||slices.at(-1).path)
     item.onclick=()=>openList(d.name,d.items,kind)
    }
   }
  }
- if(id!=='origins'||data.length<=6){render(data);return}
+ if(id!=='origins'||data.length<=originLimit){render(data);return}
  const more=$('#more-origins'),search=$('#search-origin'),empty=$('#no-origin')
  let expanded=false
  function update(){
@@ -162,7 +189,13 @@ function ring(id,title,data,kind){
 for(const k of ['origin','process']){
  const names=[...new Set(beans.map(b=>values(b,k)))]
  const data=names.map(name=>({name,items:beans.filter(b=>values(b,k)===name)})).sort((a,b)=>(a.name==='Unknown')-(b.name==='Unknown')||b.items.length-a.items.length||a.name.localeCompare(b.name))
- data.forEach((d,i)=>d.color=d.name==='Unknown'?'#707e79':palette[k==='origin'?Math.min(i,6):(i+1)%7])
+ data.forEach((d,i)=>{
+  if(d.name==='Unknown')d.color='#707e79'
+  else if(k==='origin'){
+   d.color=flagColors[d.name]||palette[i%6]
+   d.light=['Brazil','Guatemala','Honduras','Rwanda','Uganda','India'].includes(d.name)
+  }else d.color=({Washed:'#287a9b',Natural:'#ad513b',Infused:'#39645c'})[d.name]||palette[i%6]
+ })
  if(k==='origin')ring('origins','Origins',data,'Origin')
  else ring('methods','Processing|methods',data,'Process')
 }
@@ -190,14 +223,12 @@ function svg(tag,parent,attrs,text){
  if(text)el.textContent=text
  parent.append(el);return el
 }
-const polar=(r,a)=>[r*Math.sin(a),-r*Math.cos(a)]
+
 const step=2*Math.PI/total
 function slice(label,color,start,end,inner,outer,matches){
- const a=start*step,b=Math.min(end*step,2*Math.PI-.0001),large=b-a>Math.PI?1:0
+ const a=start*step,b=Math.min(end*step,2*Math.PI-.0001)
  const group=svg('g',wheel,{role:'button',tabindex:0,'aria-label':label+', '+matches.length+(matches.length===1?' bag':' bags'),'aria-haspopup':'dialog'})
- const d='M'+polar(inner,a)+'L'+polar(outer,a)+'A'+[outer,outer,0,large,1,...polar(outer,b)]+'L'+polar(inner,b)+'A'+[inner,inner,0,large,0,...polar(inner,a)]+'Z'
- svg('path',group,{d,fill:color})
- highlight(group,wheel,d)
+ sector(group,color,a,b,inner,outer)
  const [x,y]=polar((inner+outer)/2,(a+b)/2)
  const lines=label.split(' ')
  lines.forEach((line,i)=>svg('text',group,{x,y:y+5+(i-(lines.length-1)/2)*18,class:inner<80?'family':''},line))

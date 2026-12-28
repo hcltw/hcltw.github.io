@@ -4,4 +4,4 @@ main:
   - {name: Teaching, pageRef: /teaching, weight: 40}
   - {name: Coffee, pageRef: /coffee, weight: 50}
   - {name: Postcards, pageRef: /postcards, weight: 60}
-  - {name: LaMI, url: 'https://cgulami.github.io/', weight: 70}
+  - {name: Lab, url: 'https://cgulami.github.io/', weight: 70}

@@ -161,19 +161,22 @@ function drawPins(){
   }else m.on('click',()=>world?setArea(city):select(c))
  }
 }
+const worldBounds=L.latLngBounds([[-84,-35],[84,380]])
 function fit(){
  const w=map.getSize().x,h=map.getSize().y
  const panel=compact()||notes.hidden?0:notes.offsetWidth+52
- const center=area==='world'? [4,138]:L.latLngBounds(fits().map(locationOf)).getCenter()
+ const center=area==='world'? [4,compact()?127:138]:L.latLngBounds(fits().map(locationOf)).getCenter()
  const points=area==='world'?[[-37,12],[48,273]]:fits().map(locationOf)
- map.setMinZoom(0);map.setMaxZoom(20)
+ const height=map.project(worldBounds.getSouthWest(),0).y-map.project(worldBounds.getNorthEast(),0).y
+ const worldMin=map.getScaleZoom(h/height,0)
+ map.setMinZoom(area==='world'?worldMin:0);map.setMaxZoom(20)
  const z=map.getBoundsZoom(L.latLngBounds(points),false,area==='world'?[compact()?92:165,compact()?155:140]:[panel+(compact()?130:Math.min(335,w-panel-150)),compact()?190:212])
  const max=area==='world'?4:area==='kyoto'?13.65:area==='newtaipeicity'?17.1:area==='taichung'?14.8:15.55
  // Keep the viewport inside the local image, even at the widest zoom.
  const cover=area==='world'?0:map.getBoundsZoom(L.latLngBounds(bounds[area]),true)+0.01
  const zoom=Math.max(cover+.05,fits().length===1?max:Math.min(z,max))
  streetExit=Math.max(cover,zoom-0.32)
- map.setMinZoom(area==='world'?Math.max(0,zoom-2):streetExit)
+ if(area!=='world')map.setMinZoom(streetExit)
  map.setMaxZoom(area==='world'?7:Math.max(max+1.35,zoom+1))
  const dx=compact()||area==='world'?0:(panel+78)/2
  const shift=map.project(center,zoom).add([dx,compact()?-16:-8])
@@ -228,7 +231,7 @@ function setArea(next,keepNotes=false){
  if(area==='world'){
   layers.world??=L.geoJSON({type:'MultiPolygon',coordinates:window.coasts},{interactive:false,style:{fillColor:'#eff0e6',fillOpacity:1,color:'#9aaeaa',weight:.8}})
   layers.world.addTo(base)
-  map.setMaxBounds([[-84,-35],[84,380]])
+  map.setMaxBounds(worldBounds)
  }else{
   layers[area]??=L.imageOverlay(new URL((area==='newtaipeicity'?'xindian':area)+'.webp'+(area==='kyoto'?'?v=2':''),path).href,bounds[area],{interactive:false})
   layers[area].addTo(base)
@@ -237,7 +240,7 @@ function setArea(next,keepNotes=false){
  fit();drawPins();switching=false
 }
 if(!window.L||!window.coasts){$('.map-side').hidden=true;return}
-map=L.map('coffee-map',{maxBoundsViscosity:1,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:32,wheelDebounceTime:24,attributionControl:false,zoomAnimation:false})
+map=L.map('coffee-map',{maxBoundsViscosity:1,bounceAtZoomLimits:false,zoomSnap:0,zoomDelta:1,scrollWheelZoom:true,wheelPxPerZoomLevel:32,wheelDebounceTime:24,attributionControl:false,zoomAnimation:false})
 base=L.layerGroup().addTo(map);pins=L.layerGroup().addTo(map)
 const credits=L.control.attribution({position:'bottomleft',prefix:false}).addTo(map)
 const osm='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Natural Earth'
@@ -258,7 +261,7 @@ new ResizeObserver(()=>{
  if(box.offsetWidth===width&&box.offsetHeight===height)return
  const widthChanged=width!==box.offsetWidth
  width=box.offsetWidth;height=box.offsetHeight
- if(!widthChanged&&height<map.getSize().y){map.invalidateSize({animate:false});return}
+ if(area!=='world'&&!widthChanged&&height<map.getSize().y){map.invalidateSize({animate:false});return}
  map.invalidateSize({animate:false});fit();drawPins()
 }).observe($('#coffee-map'))
 })()
