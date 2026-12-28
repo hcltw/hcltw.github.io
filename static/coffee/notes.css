@@ -90,7 +90,7 @@
 .wheel .family{fill:white;font-weight:650}
 .wheel g{cursor:pointer;outline:none}
 .wheel g path{stroke:#f6f6f2;stroke-width:3}
-.wheel g:is(:hover,:focus-visible,[aria-pressed=true]) path{stroke:var(--ink);stroke-width:3;filter:brightness(1.06)}
+.wheel .slice-outline{fill:none;stroke:#202625;stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
 .charts figcaption{margin:.6rem auto 0;font-size:1rem;color:var(--ink);line-height:1.4;min-height:2.8em}
 
 

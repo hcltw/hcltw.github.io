@@ -95,24 +95,22 @@ function pins(){
  if(!g){g={p,ll,items:[]};groups.push(g)}
  g.items.push(a)
  }
- const spread=focus==='UK' && groups.length===2 && groups[0].p.distanceTo(groups[1].p)<54
+ const pair=focus==='UK' && groups.length===2
+ const gap=pair?Math.abs(groups[0].p.x-groups[1].p.x):Infinity
  for(const g of groups){
  const items=g.items, d=items[0].dataset,n=items.length, mixed=items.some(a=>a.dataset.place!==d.place)
  if(overview)g.ll=L.latLngBounds(items.map(point)).getCenter()
  const title=overview?d.country:mixed?'':d.place, size=n>1?31:19
  let pin=g.ll
  if(overview && map.getSize().x<=610 && d.country==='Japan')pin=map.layerPointToLatLng(map.latLngToLayerPoint(g.ll).add([12,-16]))
- if(spread){
-  const sign=g.ll.lng<groups[1-groups.indexOf(g)].ll.lng?-1:1
-  pin=map.layerPointToLatLng(g.p.add([sign*22,0]))
-  L.polyline([g.ll,pin],{color:'#39645c',weight:1.5,interactive:false}).addTo(layer)
-  L.circleMarker(g.ll,{radius:2,color:'#39645c',interactive:false}).addTo(layer)
- }
+ const west=pair && g.ll.lng<groups[1-groups.indexOf(g)].ll.lng
+ // Only separate touch targets when they would overlap at this zoom.
+ if(gap<36)pin=map.layerPointToLatLng(g.p.add([(west?-1:1)*(36-gap)/2,0]))
  const marker=L.marker(pin,{title,icon:L.divIcon({className:'dot '+(n>1?'multi ':''),html:n>1?String(n):'',iconSize:[size,size]})}).addTo(layer)
  marker.getElement().setAttribute('aria-label',(title||'Zoom in')+' · '+n)
- const dir=spread?(pin.lng<g.ll.lng?'left':'right'):overview && title!=='UK'?'right':map.latLngToContainerPoint(g.ll).x>map.getSize().x*0.68?'left':'right'
+ const dir=pair?(west?'left':'right'):overview && title!=='UK'?'right':map.latLngToContainerPoint(g.ll).x>map.getSize().x*0.68?'left':'right'
  const wide=map.getSize().x>610
- const permanent=overview?wide:spread||groups.every(other=>other===g||Math.abs(other.p.y-g.p.y)>29||Math.abs(other.p.x-g.p.x)>155)
+ const permanent=overview?wide:pair||groups.every(other=>other===g||Math.abs(other.p.y-g.p.y)>29||Math.abs(other.p.x-g.p.x)>155)
  if(title)marker.bindTooltip(title,{permanent,direction:dir,offset:[dir==='left'?-9:9,0],className:'label',opacity:1})
  marker.on('click',()=>{
  if(overview && window.regions[d.country])return focusCountry(d.country)

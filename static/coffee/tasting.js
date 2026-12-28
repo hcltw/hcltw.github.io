@@ -79,6 +79,22 @@ const levels=[
 ]
 const roastKey=b=>values(b,'roast').toLowerCase().replace(/ roast$/,'').replace(/[ _]/g,'-')
 const palette=['#39645c','#ad513b','#b48a49','#616b89','#845367','#63817c','#707a74']
+// Paint the active outline above every slice without changing keyboard order.
+function highlight(target,chart,path){
+ function show(){
+  let outline=chart.querySelector('.slice-outline')
+  if(!outline)outline=svg('path',chart,{class:'slice-outline','aria-hidden':true})
+  outline.setAttribute('d',path)
+ }
+ function hide(){
+  const outline=chart.querySelector('.slice-outline')
+  if(outline?.getAttribute('d')===path)outline.remove()
+ }
+ target.addEventListener('pointerenter',show)
+ target.addEventListener('pointerleave',hide)
+ target.addEventListener('focus',show)
+ target.addEventListener('blur',hide)
+}
 function ring(id,title,data,kind){
  const chart=$('#'+id+'-wheel'),key=$('#'+id)
  const nonempty=data.filter(d=>d.items.length)
@@ -95,6 +111,8 @@ function ring(id,title,data,kind){
   const g=svg('g',chart,{role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':d.name+', '+bags(d.items.length)})
   const path='M'+point(101,a)+'L'+point(194,a)+'A'+[194,194,0,large,1,...point(194,b)]+'L'+point(101,b)+'A'+[101,101,0,large,0,...point(101,a)]+'Z'
   svg('path',g,{d:path,fill:d.color})
+  d.path=path
+  highlight(g,chart,path)
   const [x,y]=point(147,(a+b)/2)
   if(pct>=.085)svg('text',g,{x,y:y+7,class:'share'+(d.light?' dark':'')},Math.round(pct*100)+'%')
   g.onclick=()=>openList(d.name,d.items,kind)
@@ -117,6 +135,7 @@ function ring(id,title,data,kind){
    if(d.items.length){
     item.setAttribute('aria-label',d.name+', '+bags(d.items.length))
     item.setAttribute('aria-haspopup','dialog')
+    highlight(item,chart,d.path||slices.at(-1).path)
     item.onclick=()=>openList(d.name,d.items,kind)
    }
   }
@@ -178,6 +197,7 @@ function slice(label,color,start,end,inner,outer,matches){
  const group=svg('g',wheel,{role:'button',tabindex:0,'aria-label':label+', '+matches.length+(matches.length===1?' bag':' bags'),'aria-haspopup':'dialog'})
  const d='M'+polar(inner,a)+'L'+polar(outer,a)+'A'+[outer,outer,0,large,1,...polar(outer,b)]+'L'+polar(inner,b)+'A'+[inner,inner,0,large,0,...polar(inner,a)]+'Z'
  svg('path',group,{d,fill:color})
+ highlight(group,wheel,d)
  const [x,y]=polar((inner+outer)/2,(a+b)/2)
  const lines=label.split(' ')
  lines.forEach((line,i)=>svg('text',group,{x,y:y+5+(i-(lines.length-1)/2)*18,class:inner<80?'family':''},line))
