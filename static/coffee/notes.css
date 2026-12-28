@@ -15,6 +15,7 @@
 #coffee-map{z-index:0;background:#e7e9e3 url(/paper.svg);font-family:var(--font-body)}
 #coffee-map.world{background-color:#d5e5e7}
 #coffee-map .leaflet-overlay-pane :is(svg,img){max-width:none!important;max-inline-size:none!important;max-height:none!important}
+#coffee-map .leaflet-bar a[title="Reset map"]{font-size:22px}
 #coffee-map .leaflet-bar{border:0;box-shadow:0 1px 6px #243e3628}
 #coffee-map .leaflet-bar a{color:#39645c;width:34px;height:34px;line-height:34px;text-decoration:none;background:#fdfefb}
 #coffee-map .leaflet-top .leaflet-control{margin:19px 0 0 18px}

@@ -249,6 +249,7 @@ const credits=L.control.attribution({position:'bottomleft',prefix:false}).addTo(
 const osm='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · Natural Earth'
 
 setArea('world')
+collectionMaps.addHome(map,()=>{menu(false);setArea('world')})
 map.on('zoomend',()=>{
  if(switching)return
  if(area!=='world'&&map.getZoom()<=streetExit+0.001){

@@ -183,9 +183,7 @@ map=L.map('atlas',{...collectionMaps.options,wheelPxPerZoomLevel:38,maxZoom:12,m
 limitWorldZoom()
 reset()
 L.control.attribution({position:'bottomleft',prefix:false}).addAttribution('Natural Earth').addTo(map)
-const home=L.control({position:'topleft'})
-home.onAdd=()=>{const box=L.DomUtil.create('div','leaflet-bar');const b=L.DomUtil.create('a','',box);b.href='#';b.title='Reset map';b.textContent='⌂';L.DomEvent.disableClickPropagation(box);b.onclick=e=>{e.preventDefault();map.closePopup();reset()};return box}
-home.addTo(map)
+collectionMaps.addHome(map,reset)
 // Extend the Pacific-centered basemap westward on wide screens.
 const west=window.coasts.filter(p=>p[0][0][0]>=180&&p[0][0][0]<325)
  .map(p=>p.map(ring=>ring.map(([x,y])=>[x-360,y])))
