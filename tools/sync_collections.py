@@ -95,17 +95,26 @@ def coffee(book):
     return list(stores.values())
 
 
-def photo_bytes(path):
+def photo_bytes(path, seal):
     with Image.open(path) as source:
         image = ImageOps.exif_transpose(source).convert("RGB")
         image.thumbnail((2100, 2100), Image.Resampling.LANCZOS)
         image.info.clear()
+        w, h = image.size
+        size = max(1, round(min(max(w, h) * 261 / 2100, min(w, h) * 0.4)))
+        mark = seal.resize((size, size), Image.Resampling.LANCZOS)
+        image.paste(mark, (w - round(.0205 * w) - size, round(.0214 * h)), mark)
         out = BytesIO()
         image.save(out, "WEBP", quality=90)
         return out.getvalue()
 
 
 def postcards(book, folder, previous, cache, args):
+    data = (folder / "Alpine.png").read_bytes()
+    recipe = "alpine-v1:" + hashlib.sha256(data).hexdigest()
+    seal = Image.open(BytesIO(data)).convert("RGBA")
+    if seal.getchannel("A").getextrema()[1] == 0:
+        raise ValueError("Empty Alpine seal")
     seen, cards, updates, state = set(), [], {}, {}
     for r in rows("Postcards", book.active, "photo_id date country city location published latitude longitude location_zh"):
         if r["published"] is not None and not isinstance(r["published"], bool):
@@ -122,14 +131,16 @@ def postcards(book, folder, previous, cache, args):
         public = digest(dest) if dest.exists() else None
         if public and not old and i in previous and not args.baseline:
             raise ValueError(f"{i}: missing photo index. Verify originals before --baseline")
-        if not public or i not in previous or (old and (sha != old["sha"] or public != old["public"])):
+        if (not public or i not in previous or old.get("recipe") != recipe
+                or sha != old["sha"] or public != old["public"]):
             print("Image:", i)
+            updates[dest] = None  # Include planned images in the dry-run count.
             if args.apply:
-                updates[dest] = photo_bytes(src)
+                updates[dest] = photo_bytes(src, seal)
                 if digest(src) != sha:
                     raise ValueError(f"{i}: source changed during processing")
                 public = hashlib.sha256(updates[dest]).hexdigest()
-        state[i] = dict(stamp=stamp, sha=sha, public=public)
+        state[i] = dict(stamp=stamp, sha=sha, public=public, recipe=recipe)
         d = r["date"]
         if d:
             d = (d if isinstance(d, date) else datetime.strptime(str(d), "%Y%m%d")).strftime("%Y%m%d")
@@ -202,6 +213,6 @@ if __name__ == "__main__":
     cli.add_argument("folder", type=Path, help="Private parent of Coffee and Postcards")
     cli.add_argument("--apply", action="store_true", help="Write approved changes locally")
     cli.add_argument("--verify", action="store_true", help="Rehash originals even when size and timestamp match")
-    cli.add_argument("--baseline", action="store_true", help="Trust verified existing pairs when initializing the private index")
+    cli.add_argument("--baseline", action="store_true", help="Rebuild unindexed public photos from verified originals")
     cli.add_argument("--allow-remove", action="store_true", help="Allow removal of reviewed IDs")
     sync(cli.parse_args())

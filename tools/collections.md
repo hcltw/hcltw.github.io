@@ -17,8 +17,8 @@ Use the existing workbooks. Keep the private folder outside this repository. Nev
 
 - Use Postcards/MetaData.xlsx, first tab. Keep the existing column names. Each published photo needs a unique photo_id such as P058 and a matching Postcards/P058.jpg. Never reuse an ID. Only Excel TRUE in published is public.
 - Date is an Excel date or YYYYMMDD. Leave unknown details blank. Use only coordinates suitable for public display. Leave both coordinates empty for gallery-only photos. Use location_zh for the Chinese caption.
-- Keep the original JPG private. Only the resized WebP enters static/atlas. The generator applies orientation, strips metadata and limits the long edge to 2100 pixels. Hugo generates the 840-pixel thumbnail at build time. Do not commit thumbnails.
-- The private .fieldnotes-photos.json tracks source sizes, timestamps and hashes plus public image hashes. Metadata compares directly with the checked-in JSON by ID. No dirty flag is needed. Use `--verify` after moving computers or replacing files with preserved timestamps. Use `--baseline` only to initialize a missing index after independently confirming existing public files match the originals. It trusts existing pairs.
+- Keep the original JPGs and the transparent seal Postcards/Alpine.png private. Back up both when moving computers. Always use the sync script to produce public images. It applies orientation, strips metadata, limits the long edge to 2100 pixels and stamps the upper right before encoding WebP. Only the stamped WebP enters static/atlas. Hugo generates the 840-pixel thumbnail from it at build time. Do not commit thumbnails.
+- The private .fieldnotes-photos.json tracks source sizes, timestamps and hashes, public image hashes and the seal recipe. Replacing Alpine.png triggers a rebuild from the originals. Bump the recipe version when changing the rendering code. Caption edits alone leave the images untouched. Use `--verify` after moving computers or replacing files with preserved timestamps. Use `--baseline` only after verifying the originals to regenerate unindexed photos.
 
 ## Coffee
 
