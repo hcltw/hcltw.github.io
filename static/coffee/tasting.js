@@ -34,7 +34,7 @@ function openList(label,matches,kind){
   const name=bean.querySelector('summary span:nth-child(2)').textContent
   add(copy,'strong','',name)
   add(copy,'span','shop-name',shop.querySelector('h2').textContent)
-  const facts=[name!==bean.dataset.origin&&bean.dataset.origin,bean.dataset.roast,bean.dataset.process].filter(Boolean)
+  const facts=[bean.dataset.roast,bean.dataset.process].filter(Boolean)
   add(copy,'span','record-facts',facts.join(' · '))
   add(row,'span','go','→').setAttribute('aria-hidden','true')
   row.onclick=()=>{
@@ -200,10 +200,24 @@ if(unknown.length)roastData.push({name:'Unknown',items:unknown,color:'#707e79'})
 ring('roasts','Roast|levels',roastData,'Roast level')
 // Group explicit descriptors only. Each matching bag counts once per descriptor.
 const groups=[
- ['Fruity','#a14c30',[['Orange','#efb17a',/orange/i],['Citrus','#efcf89',/citrus/i],['Blueberry','#c4bfda',/blueberry/i]]],
- ['Sweet','#785039',[['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i],['Cake','#ecceaa',/cake/i],['Cane sugar','#e5b798',/cane sugar/i]]],
- ['Herbal','#647446',[['Herbal tea','#c5d29c',/herbal tea/i]]],
- ['Floral','#39645c',[['White floral','#b8d4c4',/white floral/i]]]
+ ['Fruity','#a14c30',[
+  ['Orange','#efb17a',/orange(?! blossom)/i],['Citrus','#efcf89',/citrus|citric/i],
+  ['Blueberry','#c4bfda',/blueberr/i],['Strawberry','#efa39c',/strawberr/i],
+  ['Peach','#f4b693',/peach/i],['Loquat','#e9b955',/loquat/i],
+  ['Apricot','#eb9e62',/apricot/i],['Longan','#edce9b',/longan/i],
+  ['Pomegranate','#e8999b',/pomegranate/i]]],
+ ['Sweet','#785039',[
+  ['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i],
+  ['Cake','#ecceaa',/cake/i],['Cane sugar','#e5b798',/cane sugar/i],['Honey','#efc269',/honey/i]]],
+ ['Nutty','#825735',[['Hazelnut','#d5a881',/hazelnut/i],['Almond','#eed4ab',/almond/i]]],
+ ['Cocoa','#5e413b',[['Chocolate','#d7afa5',/chocolate|cocoa/i]]],
+ ['Herbal','#647446',[
+  ['Herbal tea','#c5d29c',/herbal tea/i],['Green tea','#aec998',/green tea/i],
+  ['Lemon tea','#d9d68c',/lemon tea/i],['Lemongrass','#c5d991',/lemon\s*grass/i],
+  ['Tea','#ced2b0',/(?<!herbal )(?<!green )(?<!lemon )\btea\b/i]]],
+ ['Floral','#39645c',[
+  ['White floral','#b8d4c4',/white floral/i],['Gardenia','#d4e1d2',/gardenia/i],
+  ['Orange blossom','#e7ceaf',/orange blossom/i],['Floral','#debcd0',/(?<!white )floral/i]]]
 ].map(([title,color,list])=>({title,color,items:list.map(([label,fill,re])=>({label,fill,matches:beans.filter(b=>re.test(b.querySelector('p')?.textContent||''))})).filter(i=>i.matches.length)})).filter(g=>g.items.length)
 const wheel=$('.wheel'),caption=$('.charts figcaption')
 const weight=g=>g.items.reduce((n,i)=>n+i.matches.length,0)
@@ -225,8 +239,18 @@ function slice(label,color,start,end,inner,outer,matches){
  const group=svg('g',wheel,{role:'button',tabindex:0,'aria-label':label+', '+matches.length+(matches.length===1?' bag':' bags'),'aria-haspopup':'dialog'})
  sector(group,color,a,b,inner,outer)
  const [x,y]=polar((inner+outer)/2,(a+b)/2)
+ const angle=(a+b)*90/Math.PI
+ const family=inner<80
+ const rotate=angle+(angle>180?90:-90)
  const lines=label.split(' ')
- lines.forEach((line,i)=>svg('text',group,{x,y:y+5+(i-(lines.length-1)/2)*18,class:inner<80?'family':''},line))
+ const limit=outer-inner-8
+ lines.forEach((line,i)=>{
+  const text=svg('text',group,{transform:'translate('+x+' '+y+') rotate('+rotate+')',y:5+(i-(lines.length-1)/2)*13,class:family?'family':''},line)
+  if(text.getComputedTextLength()>limit){
+   text.setAttribute('textLength',limit)
+   text.setAttribute('lengthAdjust','spacingAndGlyphs')
+  }
+ })
  function toggle(){openList(label,matches,'Flavor')}
  group.onclick=toggle
  group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}}

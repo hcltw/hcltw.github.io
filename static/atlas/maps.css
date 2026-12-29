@@ -1,0 +1,9 @@
+.site-main:has(.trail,.pc){--wrapper-width:74rem;--map-height:clamp(580px,65vh,710px)}
+@media(max-width:850px){.site-main:has(.trail,.pc){--map-height:clamp(365px,52vh,515px)}}
+#coffee-map .leaflet-bar .map-toggle,#atlas .leaflet-bar .map-toggle{display:grid;place-items:center}
+#atlas.map-expanded,.spread.map-expanded{
+ --map-height:100dvh;position:fixed;inset:0;z-index:99999;
+ width:100%;max-width:none;height:100dvh;border-radius:0;box-sizing:border-box
+}
+html:has(.map-expanded){overflow:hidden}
+@media(max-width:610px){:is(#atlas,#coffee-map) .leaflet-top.leaflet-left{display:flex;align-items:flex-start}:is(#atlas,#coffee-map) .leaflet-control-zoom{display:flex}:is(#atlas,#coffee-map) .leaflet-control-zoom-in{border-bottom:0;border-right:1px solid #ccc}}

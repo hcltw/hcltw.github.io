@@ -68,13 +68,7 @@ function focusCountry(name){
  clearFocus()
  map.closePopup()
  focus=name
- const coordinates=window.regions[name].map(i=>{
-  const polygon=window.coasts[i],lon=polygon[0][0][0]
-  const shift=homeLongitude(lon)-lon
-  return shift?polygon.map(ring=>ring.map(([x,y])=>[x+shift,y])):polygon
- })
- outline=L.geoJSON({type:'MultiPolygon',coordinates},{interactive:false,
-   style:{color:'#52786b',weight:1.2,fillColor:'#a6c6b4',fillOpacity:.34}}).addTo(map)
+ outline=collectionMaps.country(name,homeLongitude).addTo(map)
  const bounds=outline.getBounds()
  const padding=[32,26]
  focusZoom=map.getBoundsZoom(bounds,false,L.point(padding).multiplyBy(2))
