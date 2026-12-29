@@ -1,6 +1,8 @@
 // Street maps use [[south, west], [north, east]]. Image defaults to <city>.webp.
 window.coffeeCatalog = {
  cities: {
+  "linkou": {"bounds": [[25.062, 121.348], [25.092, 121.400]]},
+  "taipei": {"bounds": [[25.051, 121.514], [25.071, 121.550]]},
   "aso": {"bounds": [[32.87105, 131.02833], [32.90105, 131.08033]]},
   "azumino": {"bounds": [[36.31898, 137.84338], [36.34898, 137.89538]]},
   "beppu": {"bounds": [[33.26381, 131.47856], [33.29381, 131.53056]]},
@@ -22,6 +24,7 @@ window.coffeeCatalog = {
   "yokohama": {"bounds": [[35.43369, 139.63319], [35.44969, 139.66319]]}
  },
  origins: {
+  "Ecuador": "#edbd21",
   "Ethiopia": "#16814a",
   "El Salvador": "#2454af",
   "Brazil": "#f4c632",

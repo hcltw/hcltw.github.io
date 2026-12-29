@@ -168,7 +168,7 @@
       {
         "id": "B005",
         "origin": "Ethiopia",
-        "region": "Sidamo",
+        "region": "Sidama",
         "roast": "Light",
         "process": "Washed",
         "notes": "Blueberry"
@@ -241,7 +241,16 @@
     "rating": 4.2,
     "url": "https://maps.app.goo.gl/SuP8bMaZLcnWFgmdA",
     "comment": "The coffee’s really, really good, but it’s pricey and a bit out of the way.",
-    "beans": []
+    "beans": [
+      {
+        "id": "B012",
+        "origin": "Panama",
+        "region": "Chiriqui",
+        "roast": "Light",
+        "process": "Washed",
+        "notes": "Lemon tea and peach"
+      }
+    ]
   },
   {
     "id": "R015",
@@ -261,6 +270,14 @@
         "roast": "Light",
         "process": "Infused",
         "notes": "Strong strawberry note"
+      },
+      {
+        "id": "B013",
+        "origin": "El Salvador",
+        "region": "Santa Ana",
+        "roast": "Medium",
+        "process": "Natural",
+        "notes": "Chocolate and tea"
       }
     ]
   },
@@ -428,5 +445,87 @@
     "url": "https://maps.app.goo.gl/ZFh1uD5FHxkHQg3E9",
     "comment": "Chill local store",
     "beans": []
+  },
+  {
+    "id": "R029",
+    "name": "Golden Bee Coffee – Linkou",
+    "city": "Linkou",
+    "country": "Taiwan",
+    "lat": 25.0772786,
+    "lon": 121.3736885,
+    "rating": 4,
+    "url": "https://maps.app.goo.gl/veuvncDhNEGzoPSU7",
+    "comment": "Solid and various bean selection in good prices",
+    "beans": [
+      {
+        "id": "B014",
+        "origin": "Ecuador",
+        "region": "Loja",
+        "roast": "Medium-light",
+        "process": "Natural",
+        "notes": "Strong loquat and hazelnuts"
+      },
+      {
+        "id": "B015",
+        "origin": "Peru",
+        "region": "",
+        "roast": "Medium-light",
+        "process": "Washed",
+        "notes": "Apricot and almond"
+      },
+      {
+        "id": "B016",
+        "origin": "Ethiopia",
+        "region": "Yirgacheffe",
+        "roast": "Light",
+        "process": "Washed",
+        "notes": "Lemon grass and a touch of honey"
+      },
+      {
+        "id": "B017",
+        "origin": "Colombia",
+        "region": "Cauca",
+        "roast": "Light",
+        "process": "Washed",
+        "notes": "Citric and apricot"
+      },
+      {
+        "id": "B018",
+        "origin": "Ethiopia",
+        "region": "Bench Maji",
+        "roast": "Light",
+        "process": "Washed",
+        "notes": "Orange blossom and a touch of green tea"
+      },
+      {
+        "id": "B019",
+        "origin": "Ethiopia",
+        "region": "Yirgacheffe",
+        "roast": "Medium",
+        "process": "Washed",
+        "notes": "Longan, honey, floral"
+      }
+    ]
+  },
+  {
+    "id": "R030",
+    "name": "Quel Café – Songjiang No. 3",
+    "city": "Taipei",
+    "country": "Taiwan",
+    "lat": 25.0610674,
+    "lon": 121.5318237,
+    "rating": 4.5,
+    "url": "https://maps.app.goo.gl/ZrR441vNyFkaqjug6",
+    "comment": "Cute patio and very nice coffee",
+    "beans": [
+      {
+        "id": "B020",
+        "origin": "Kenya",
+        "region": "",
+        "roast": "Light",
+        "process": "Washed",
+        "notes": "Strong brown sugar and a touch of pomegranate"
+      }
+    ]
   }
 ]

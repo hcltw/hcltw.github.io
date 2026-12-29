@@ -79,7 +79,7 @@ function processArt(art,name){
  }
 }
 function drawBean(art,color,index){
- const g=svg('g',art,{transform:'rotate('+[31,23,32,24,30,23][index]+' 50 44)'})
+ const g=svg('g',art,{transform:'rotate('+[31,23,28,32,24,30,23][index]+' 50 44)'})
  const shape='M48 5C68 4 82 20 79 45C77 70 63 84 45 83C24 82 17 63 21 39C24 19 32 6 48 5Z'
  svg('path',g,{d:shape,fill:color,stroke:'#432819','stroke-opacity':.62,'stroke-width':1.8})
  svg('path',g,{d:'M74 23Q83 61 54 75Q33 84 22 58C25 79 42 87 58 80Q86 66 74 23',fill:'#220f08',opacity:.23})
@@ -91,7 +91,7 @@ function drawBean(art,color,index){
  }
 }
 const levels=[
- ['Nordic','#e4bd80'],['Light','#cd9253'],['Medium','#ac6637'],
+ ['Nordic','#e4bd80'],['Light','#cd9253'],['Medium-light','#be7b43'],['Medium','#ac6637'],
  ['Medium-dark','#85432a'],['Dark','#553024'],['Very dark','#30211f']
 ]
 const roastKey=b=>values(b,'roast').toLowerCase().replace(/ roast$/,'').replace(/[ _]/g,'-')
