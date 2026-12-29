@@ -543,8 +543,8 @@
     "id": "P049",
     "date": "20211024",
     "country": "USA",
-    "city": "UC Campus, CO",
-    "place": "UC Campus, CO",
+    "city": "UC Boulder Campus, CO",
+    "place": "UC Boulder Campus, CO",
     "lat": 40.0073,
     "lon": -105.2678,
     "zh": "科羅拉多大學波德分校"
@@ -568,5 +568,75 @@
     "lat": 46.7542,
     "lon": -89.79,
     "zh": "豪豬山脈"
+  },
+  {
+    "id": "P064",
+    "date": "20200426",
+    "country": "Taiwan",
+    "city": "Yilan",
+    "place": "Yilan",
+    "lat": 24.7503,
+    "lon": 121.7569,
+    "zh": "宜蘭"
+  },
+  {
+    "id": "P062",
+    "date": "20191011",
+    "country": "France",
+    "city": "Cannes",
+    "place": "Cannes",
+    "lat": 43.5525,
+    "lon": 7.0214,
+    "zh": "坎城"
+  },
+  {
+    "id": "P061",
+    "date": "20191001",
+    "country": "France",
+    "city": "Eze",
+    "place": "Eze",
+    "lat": 43.7289,
+    "lon": 7.3621,
+    "zh": "艾日"
+  },
+  {
+    "id": "P058",
+    "date": "20190228",
+    "country": "Taiwan",
+    "city": "Taitung",
+    "place": "Taitung",
+    "lat": 22.75,
+    "lon": 121.1167,
+    "zh": "台東"
+  },
+  {
+    "id": "P059",
+    "date": "20190228",
+    "country": "Taiwan",
+    "city": "Taitung",
+    "place": "Taitung",
+    "lat": 22.75,
+    "lon": 121.1167,
+    "zh": "台東"
+  },
+  {
+    "id": "P060",
+    "date": "20170621",
+    "country": "Taiwan",
+    "city": "Yilan",
+    "place": "Yilan",
+    "lat": 24.7503,
+    "lon": 121.7569,
+    "zh": "宜蘭"
+  },
+  {
+    "id": "P063",
+    "date": "20160420",
+    "country": "Italy",
+    "city": "Venice",
+    "place": "Venice",
+    "lat": 45.4389,
+    "lon": 12.3309,
+    "zh": "威尼斯"
   }
 ]
