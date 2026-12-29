@@ -16,10 +16,11 @@ finder.addEventListener('focusout',e=>{if(e.relatedTarget&&!finder.contains(e.re
 const countries=new Map()
 for(const card of cards){
  const {country,city}=card.dataset
+ const menuCity=country==='USA'&&city==='Pasadena'?'Los Angeles':city
  if(!countries.has(country))countries.set(country,new Map())
  const towns=countries.get(country)
- if(!towns.has(city))towns.set(city,[])
- towns.get(city).push(card)
+ if(!towns.has(menuCity))towns.set(menuCity,[])
+ towns.get(menuCity).push(card)
 }
 function choice(parent,label,action){
  const button=document.createElement('button')
