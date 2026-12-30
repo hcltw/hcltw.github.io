@@ -14,6 +14,7 @@ tags:
 
 - **Semester:** Fall 2026
 - **Level:** Graduate
+- **Language:** English
 - **Institution:** Chang Gung University
 
 ## Overview

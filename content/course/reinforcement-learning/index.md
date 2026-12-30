@@ -12,4 +12,5 @@ tags:
 
 - **Semester:** Spring 2027
 - **Level:** Graduate
+- **Language:** English
 - **Institution:** Chang Gung University

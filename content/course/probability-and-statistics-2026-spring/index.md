@@ -15,6 +15,7 @@ tags:
 
 - **Offered:** Spring 2026 and Spring 2027
 - **Level:** Undergraduate
+- **Language:** Chinese
 - **Institution:** Chang Gung University
 
 ## Overview
