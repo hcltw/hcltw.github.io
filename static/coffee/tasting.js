@@ -202,11 +202,14 @@ ring('roasts','Roast|levels',roastData,'Roast level')
 const groups=[
  ['Fruity','#a14c30',[
   ['Orange','#efb17a',/orange(?! blossom)/i],['Citrus','#efcf89',/citrus|citric/i],
+  ['Orange pith','#f3cd95',/orange pith/i],['Pomelo pith','#d5d990',/pomelo pith/i],
+  ['Red berries','#d87d88',/red berr/i],
   ['Blueberry','#c4bfda',/blueberr/i],['Strawberry','#efa39c',/strawberr/i],
   ['Peach','#f4b693',/peach/i],['Loquat','#e9b955',/loquat/i],
   ['Apricot','#eb9e62',/apricot/i],['Longan','#edce9b',/longan/i],
   ['Pomegranate','#e8999b',/pomegranate/i]]],
  ['Sweet','#785039',[
+  ['Nectar','#f1d792',/\bnectar\b/i],
   ['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i],
   ['Cake','#ecceaa',/cake/i],['Cane sugar','#e5b798',/cane sugar/i],['Honey','#efc269',/honey/i]]],
  ['Nutty','#825735',[['Hazelnut','#d5a881',/hazelnut/i],['Almond','#eed4ab',/almond/i]]],
@@ -216,8 +219,9 @@ const groups=[
   ['Lemon tea','#d9d68c',/lemon tea/i],['Lemongrass','#c5d991',/lemon\s*grass/i],
   ['Tea','#ced2b0',/(?<!herbal )(?<!green )(?<!lemon )\btea\b/i]]],
  ['Floral','#39645c',[
+  ['White ginger lily','#b2d5ce',/white ginger lily/i],
   ['White floral','#b8d4c4',/white floral/i],['Gardenia','#d4e1d2',/gardenia/i],
-  ['Orange blossom','#e7ceaf',/orange blossom/i],['Floral','#debcd0',/(?<!white )floral/i]]]
+  ['Orange blossom','#e7ceaf',/orange blossom/i],['Floral','#debcd0',/(?<!white )floral(?! nectar)/i]]]
 ].map(([title,color,list])=>({title,color,items:list.map(([label,fill,re])=>({label,fill,matches:beans.filter(b=>re.test(b.querySelector('p')?.textContent||''))})).filter(i=>i.matches.length)})).filter(g=>g.items.length)
 const wheel=$('.wheel'),caption=$('.charts figcaption')
 const weight=g=>g.items.reduce((n,i)=>n+i.matches.length,0)

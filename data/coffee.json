@@ -38,7 +38,16 @@
     "rating": 4.2,
     "url": "https://maps.app.goo.gl/kbK8fafSk6HdMM127",
     "comment": "Great coffee, and I love the desserts the owner makes, too.",
-    "beans": []
+    "beans": [
+      {
+        "id": "B022",
+        "origin": "Ethiopia",
+        "region": "Bench Maji",
+        "roast": "Light",
+        "process": "Natural",
+        "notes": "White ginger lily and orange, with an elegant hint of orange pith."
+      }
+    ]
   },
   {
     "id": "R003",
@@ -269,7 +278,7 @@
         "region": "Simalem",
         "roast": "Light",
         "process": "Infused",
-        "notes": "Strong strawberry note"
+        "notes": "A strong strawberry note with an elegant hint of pomelo pith."
       },
       {
         "id": "B013",
@@ -525,6 +534,14 @@
         "roast": "Light",
         "process": "Washed",
         "notes": "Strong brown sugar and a touch of pomegranate"
+      },
+      {
+        "id": "B021",
+        "origin": "Ethiopia",
+        "region": "Bench Maji",
+        "roast": "Light",
+        "process": "Natural",
+        "notes": "White florals, floral nectar, and red berries."
       }
     ]
   }
