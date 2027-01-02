@@ -1,0 +1,45 @@
+[
+  ["Fruity", "#a14c30", [
+    ["Orange", "#efb17a", "orange(?! blossom)"],
+    ["Citrus", "#efcf89", "citrus|citric"],
+    ["Orange pith", "#f3cd95", "orange pith"],
+    ["Pomelo pith", "#d5d990", "pomelo pith"],
+    ["Red berries", "#d87d88", "red berr"],
+    ["Blueberry", "#c4bfda", "blueberr"],
+    ["Strawberry", "#efa39c", "strawberr"],
+    ["Peach", "#f4b693", "peach"],
+    ["Loquat", "#e9b955", "loquat"],
+    ["Apricot", "#eb9e62", "apricot"],
+    ["Longan", "#edce9b", "longan"],
+    ["Pomegranate", "#e8999b", "pomegranate"]
+  ]],
+  ["Sweet", "#785039", [
+    ["Nectar", "#f1d792", "\\bnectar\\b"],
+    ["Candy", "#e3b2a4", "candy"],
+    ["Brown sugar", "#dcb38c", "brown sugar"],
+    ["Cake", "#ecceaa", "cake"],
+    ["Cane sugar", "#e5b798", "cane sugar"],
+    ["Honey", "#efc269", "honey"]
+  ]],
+  ["Nutty", "#825735", [
+    ["Hazelnut", "#d5a881", "hazelnut"],
+    ["Almond", "#eed4ab", "almond"]
+  ]],
+  ["Cocoa", "#5e413b", [
+    ["Chocolate", "#d7afa5", "chocolate|cocoa"]
+  ]],
+  ["Herbal", "#647446", [
+    ["Herbal tea", "#c5d29c", "herbal tea"],
+    ["Green tea", "#aec998", "green tea"],
+    ["Lemon tea", "#d9d68c", "lemon tea"],
+    ["Lemongrass", "#c5d991", "lemon\\s*grass"],
+    ["Tea", "#ced2b0", "(?<!herbal )(?<!green )(?<!lemon )\\btea\\b"]
+  ]],
+  ["Floral", "#39645c", [
+    ["White ginger lily", "#b2d5ce", "white ginger lily"],
+    ["White floral", "#b8d4c4", "white floral"],
+    ["Gardenia", "#d4e1d2", "gardenia"],
+    ["Orange blossom", "#e7ceaf", "orange blossom"],
+    ["Floral", "#debcd0", "(?<!white )floral(?! nectar)"]
+  ]]
+]

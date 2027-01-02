@@ -1,10 +1,11 @@
 (()=>{
 const $=s=>document.querySelector(s)
+// Each unique bean_id represents one coffee, including repeat purchases.
 const beans=Array.from(document.querySelectorAll('#notes details'))
 if(!beans.length)return
 $('.journal').hidden=false
 const values=(b,k)=>b.dataset[k]&&b.dataset[k]!=='NA'?b.dataset[k]:'Unknown'
-const bags=n=>n+(n===1?' bag':' bags')
+const coffeeCount=n=>n+(n===1?' coffee':' coffees')
 function add(parent,tag,cls,text){
  const el=document.createElement(tag)
  el.className=cls
@@ -19,12 +20,12 @@ function flag(el,name){
  const code=window.coffeeFlags?.[name.toLowerCase()]
  const icon=add(el,'span','flag')
  icon.setAttribute('aria-hidden','true')
- if(!Number.isInteger(code)){icon.classList.add('missing');icon.textContent='◎';return}
+ if(!Number.isInteger(code)){icon.classList.add('missing');icon.textContent='â—Ž';return}
  icon.style.backgroundPosition=(code%16)*100/15+'% '+Math.floor(code/16)*100/15+'%'
 }
 function openList(label,matches,kind){
  $('#bean-title').textContent=label
- $('#bean-count').textContent=kind+'   /   '+bags(matches.length)
+ $('#bean-count').textContent=kind+'   /   '+coffeeCount(matches.length)
  rows.replaceChildren()
  for(const bean of matches){
   const shop=bean.closest('article')
@@ -35,8 +36,8 @@ function openList(label,matches,kind){
   add(copy,'strong','',name)
   add(copy,'span','shop-name',shop.querySelector('h2').textContent)
   const facts=[bean.dataset.roast,bean.dataset.process].filter(Boolean)
-  add(copy,'span','record-facts',facts.join(' · '))
-  add(row,'span','go','→').setAttribute('aria-hidden','true')
+  add(copy,'span','record-facts',facts.join(' Â· '))
+  add(row,'span','go','â†’').setAttribute('aria-hidden','true')
   row.onclick=()=>{
    sheet.close()
    bean.dispatchEvent(new CustomEvent('coffee:select',{bubbles:true}))
@@ -132,7 +133,7 @@ function ring(id,title,data,kind){
  for(const d of slices){
   const pct=d.items.length/beans.length,a=current,b=Math.min(a+pct*Math.PI*2,Math.PI*2-.00001)
   current=b
-  const g=svg('g',chart,{role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':d.name+', '+bags(d.items.length)})
+  const g=svg('g',chart,{role:'button',tabindex:0,'aria-haspopup':'dialog','aria-label':d.name+', '+coffeeCount(d.items.length)})
   d.path=sector(g,d.color,a,b,101,194)
   const [x,y]=polar(147,(a+b)/2)
   if(pct>=.085)svg('text',g,{x,y:y+7,class:'share'+(d.light?' dark':'')},Math.round(pct*100)+'%')
@@ -154,7 +155,7 @@ function ring(id,title,data,kind){
    add(item,'span','',d.name)
    add(item,'b','',String(d.items.length))
    if(d.items.length){
-    item.setAttribute('aria-label',d.name+', '+bags(d.items.length))
+    item.setAttribute('aria-label',d.name+', '+coffeeCount(d.items.length))
     item.setAttribute('aria-haspopup','dialog')
     highlight(item,d.path||slices.at(-1).path)
     item.onclick=()=>openList(d.name,d.items,kind)
@@ -198,34 +199,18 @@ const roastData=levels.map(([name,color],index)=>({name,color,index,light:index<
 const unknown=beans.filter(b=>!roastData.some(d=>d.items.includes(b)))
 if(unknown.length)roastData.push({name:'Unknown',items:unknown,color:'#707e79'})
 ring('roasts','Roast|levels',roastData,'Roast level')
-// Group explicit descriptors only. Each matching bag counts once per descriptor.
-const groups=[
- ['Fruity','#a14c30',[
-  ['Orange','#efb17a',/orange(?! blossom)/i],['Citrus','#efcf89',/citrus|citric/i],
-  ['Orange pith','#f3cd95',/orange pith/i],['Pomelo pith','#d5d990',/pomelo pith/i],
-  ['Red berries','#d87d88',/red berr/i],
-  ['Blueberry','#c4bfda',/blueberr/i],['Strawberry','#efa39c',/strawberr/i],
-  ['Peach','#f4b693',/peach/i],['Loquat','#e9b955',/loquat/i],
-  ['Apricot','#eb9e62',/apricot/i],['Longan','#edce9b',/longan/i],
-  ['Pomegranate','#e8999b',/pomegranate/i]]],
- ['Sweet','#785039',[
-  ['Nectar','#f1d792',/\bnectar\b/i],
-  ['Candy','#e3b2a4',/candy/i],['Brown sugar','#dcb38c',/brown sugar/i],
-  ['Cake','#ecceaa',/cake/i],['Cane sugar','#e5b798',/cane sugar/i],['Honey','#efc269',/honey/i]]],
- ['Nutty','#825735',[['Hazelnut','#d5a881',/hazelnut/i],['Almond','#eed4ab',/almond/i]]],
- ['Cocoa','#5e413b',[['Chocolate','#d7afa5',/chocolate|cocoa/i]]],
- ['Herbal','#647446',[
-  ['Herbal tea','#c5d29c',/herbal tea/i],['Green tea','#aec998',/green tea/i],
-  ['Lemon tea','#d9d68c',/lemon tea/i],['Lemongrass','#c5d991',/lemon\s*grass/i],
-  ['Tea','#ced2b0',/(?<!herbal )(?<!green )(?<!lemon )\btea\b/i]]],
- ['Floral','#39645c',[
-  ['White ginger lily','#b2d5ce',/white ginger lily/i],
-  ['White floral','#b8d4c4',/white floral/i],['Gardenia','#d4e1d2',/gardenia/i],
-  ['Orange blossom','#e7ceaf',/orange blossom/i],['Floral','#debcd0',/(?<!white )floral(?! nectar)/i]]]
-].map(([title,color,list])=>({title,color,items:list.map(([label,fill,re])=>({label,fill,matches:beans.filter(b=>re.test(b.querySelector('p')?.textContent||''))})).filter(i=>i.matches.length)})).filter(g=>g.items.length)
+// Group explicit descriptors only. Each matching coffee counts once per descriptor.
+const flavors=JSON.parse($('#coffee-flavors').textContent)
+const groups=flavors.map(([title,color,list])=>{
+ const items=list.map(([label,fill,pattern])=>{
+  const re=new RegExp(pattern,'i')
+  return {label,fill,matches:beans.filter(b=>re.test(b.querySelector('p')?.textContent||''))}
+ }).filter(i=>i.matches.length)
+ return {title,color,items}
+}).filter(g=>g.items.length)
 const wheel=$('.wheel'),caption=$('.charts figcaption')
-const weight=g=>g.items.reduce((n,i)=>n+i.matches.length,0)
-const total=groups.reduce((n,g)=>n+weight(g),0)
+// Each distinct flavor gets one slice, regardless of how many coffees match.
+const total=groups.reduce((n,g)=>n+g.items.length,0)
 if(!total){wheel.parentElement.hidden=true;return}
 const hint='Select a flavor to explore the beans.'
 wheel.classList.add('flavors')
@@ -240,7 +225,7 @@ function svg(tag,parent,attrs,text){
 const step=2*Math.PI/total
 function slice(label,color,start,end,inner,outer,matches){
  const a=start*step,b=Math.min(end*step,2*Math.PI-.0001)
- const group=svg('g',wheel,{role:'button',tabindex:0,'aria-label':label+', '+matches.length+(matches.length===1?' bag':' bags'),'aria-haspopup':'dialog'})
+ const group=svg('g',wheel,{role:'button',tabindex:0,'aria-label':label+', '+coffeeCount(matches.length),'aria-haspopup':'dialog'})
  sector(group,color,a,b,inner,outer)
  const [x,y]=polar((inner+outer)/2,(a+b)/2)
  const angle=(a+b)*90/Math.PI
@@ -261,8 +246,11 @@ function slice(label,color,start,end,inner,outer,matches){
 }
 let cursor=0
 for(const g of groups){
- slice(g.title,g.color,cursor,cursor+weight(g),59,116,[...new Set(g.items.flatMap(i=>i.matches))])
- for(const item of g.items){slice(item.label,item.fill,cursor,cursor+item.matches.length,116,194,item.matches);cursor+=item.matches.length}
+ slice(g.title,g.color,cursor,cursor+g.items.length,59,116,[...new Set(g.items.flatMap(i=>i.matches))])
+ for(const item of g.items){
+  slice(item.label,item.fill,cursor,cursor+1,116,194,item.matches)
+  cursor++
+ }
 }
 svg('circle',wheel,{r:51,fill:'none',stroke:'#9caf9f','stroke-dasharray':'3 4'})
 for(const [y,word] of [[-3,'Flavor'],[20,'wheel']])svg('text',wheel,{y,class:'hub'},word)
